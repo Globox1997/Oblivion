@@ -179,7 +179,7 @@ public class Turkey extends AnimalEntity implements Saddleable {
             return ActionResult.success(this.getWorld().isClient());
         }
         boolean bl = this.isBreedingItem(stack);
-        if (!bl && this.isSaddled() && !this.hasPassengers() && !player.shouldCancelInteraction()) {
+        if (!bl && this.isSaddled() && !this.hasPassengers()) {
             if (!this.getWorld().isClient()) {
                 if (player.isSneaking()) {
                     if (player.giveItemStack(new ItemStack(Items.SADDLE))) {

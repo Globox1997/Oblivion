@@ -126,8 +126,9 @@ public class Treeder extends PassiveEntity {
                             Iterator<RegistryEntry<Block>> iterator = Registries.BLOCK.iterateEntries(BlockTags.SAPLINGS).iterator();
                             while (iterator.hasNext()) {
                                 if (this.getRandom().nextFloat() < 0.1f) {
-                                    if (iterator.next().value().getDefaultState().canPlaceAt(this.getWorld(), this.getBlockPos())) {
-                                        this.getWorld().setBlockState(this.getBlockPos(), iterator.next().value().getDefaultState());
+                                    BlockState saplingState = iterator.next().value().getDefaultState();
+                                    if (saplingState.canPlaceAt(this.getWorld(), this.getBlockPos())) {
+                                        this.getWorld().setBlockState(this.getBlockPos(), saplingState);
                                         break;
                                     }
                                 }
