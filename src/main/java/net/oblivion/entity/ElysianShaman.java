@@ -136,6 +136,8 @@ public class ElysianShaman extends HostileEntity {
         private int cooldown;
         private int spinTime;
         private long lastUpdateTime;
+        private long nextSpinTime;
+        private boolean finished;
 
         public SpinAttack(ElysianShaman mob, double speed, boolean pauseWhenMobIdle) {
             this.mob = mob;
@@ -147,7 +149,7 @@ public class ElysianShaman extends HostileEntity {
         @Override
         public boolean canStart() {
             long l = this.mob.getWorld().getTime();
-            if (l - this.lastUpdateTime < 20L) {
+            if (l < this.nextSpinTime || l - this.lastUpdateTime < 20L) {
                 return false;
             } else {
                 this.lastUpdateTime = l;
@@ -165,7 +167,7 @@ public class ElysianShaman extends HostileEntity {
 
         @Override
         public boolean shouldContinue() {
-            if (this.spinTime > 400) {
+            if (this.finished || this.spinTime > 400) {
                 return false;
             }
             LivingEntity livingEntity = this.mob.getTarget();
@@ -187,6 +189,7 @@ public class ElysianShaman extends HostileEntity {
             this.updateCountdownTicks = 0;
             this.cooldown = 0;
             this.spinTime = 0;
+            this.finished = false;
             this.mob.getDataTracker().set(SPIN_ATTACK, true);
         }
 
@@ -246,18 +249,18 @@ public class ElysianShaman extends HostileEntity {
         }
 
         private void attack(LivingEntity target) {
-            if (this.canAttack(target)) {
+            if (!this.finished && this.canAttack(target)) {
                 this.mob.getAttributeInstance(EntityAttributes.GENERIC_ATTACK_KNOCKBACK).addTemporaryModifier(SPIN_MODIFIER);
                 this.mob.tryAttack(target);
                 this.mob.getAttributeInstance(EntityAttributes.GENERIC_ATTACK_KNOCKBACK).removeModifier(OblivionMain.identifierOf("spin_modifier"));
                 if (this.mob.getRandom().nextFloat() < 0.3f) {
-                    stop();
+                    this.finished = true;
                 }
             }
         }
 
         private void resetCooldown() {
-            this.cooldown = this.mob.getRandom().nextInt(200) + 200;
+            this.nextSpinTime = this.mob.getWorld().getTime() + this.mob.getRandom().nextInt(200) + 200;
         }
 
         private boolean isCooledDown() {

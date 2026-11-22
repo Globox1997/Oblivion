@@ -32,11 +32,13 @@ public class ComeTogetherGoal extends Goal {
             double d = Double.MAX_VALUE;
 
             for (PathAwareEntity entityEntity2 : list) {
+                if (entityEntity2 == this.entity) {
+                    continue;
+                }
                 double e = this.entity.squaredDistanceTo(entityEntity2);
-                if (!(e > d)) {
+                if (e < d) {
                     d = e;
                     entityEntity = entityEntity2;
-                    break;
                 }
             }
 
@@ -80,4 +82,3 @@ public class ComeTogetherGoal extends Goal {
         }
     }
 }
-

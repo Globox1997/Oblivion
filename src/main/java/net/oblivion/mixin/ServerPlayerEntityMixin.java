@@ -34,6 +34,11 @@ public class ServerPlayerEntityMixin implements ServerPlayerEntityAccess {
         nbt.putIntArray("GuidelightPos", List.of(this.guidelightBlockPos.getX(), this.guidelightBlockPos.getY(), this.guidelightBlockPos.getZ()));
     }
 
+    @Inject(method = "copyFrom", at = @At("TAIL"))
+    private void copyFromMixin(ServerPlayerEntity oldPlayer, boolean alive, CallbackInfo info) {
+        this.guidelightBlockPos = ((ServerPlayerEntityAccess) oldPlayer).getGuidelightBlockPos();
+    }
+
     @Override
     public void setGuidelightBlockPos(@Nullable BlockPos guidelightBlockPos) {
         this.guidelightBlockPos = guidelightBlockPos;
