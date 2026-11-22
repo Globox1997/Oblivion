@@ -60,7 +60,7 @@ public class SoundInit {
     public static SoundEvent MOSSY_COW_STEP_EVENT = register("mossy_cow_step");
 
     private static SoundEvent register(String id) {
-        return Registry.register(Registries.SOUND_EVENT, id, SoundEvent.of(OblivionMain.identifierOf(id)));
+        return Registry.register(Registries.SOUND_EVENT, OblivionMain.identifierOf(id), SoundEvent.of(OblivionMain.identifierOf(id)));
     }
 
     public static void init() {

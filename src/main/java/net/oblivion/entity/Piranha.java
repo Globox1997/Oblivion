@@ -156,8 +156,6 @@ public class Piranha extends SchoolingFishEntity {
             this.mob.setAttacking(true);
             this.updateCountdownTicks = 0;
             this.cooldown = 0;
-
-            System.out.println("START TEST");
         }
 
         @Override
@@ -217,8 +215,6 @@ public class Piranha extends SchoolingFishEntity {
                 this.cooldown = this.getTickCount(20);
                 this.mob.swingHand(Hand.MAIN_HAND);
                 this.mob.tryAttack(target);
-
-                System.out.println("ATTACK " + target);
             }
         }
     }

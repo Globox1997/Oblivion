@@ -6,11 +6,16 @@ import net.minecraft.registry.Registry;
 import net.minecraft.registry.RegistryKey;
 import net.minecraft.registry.RegistryKeys;
 import net.minecraft.world.World;
-import net.minecraft.world.gen.feature.*;
+import net.minecraft.world.gen.feature.DefaultFeatureConfig;
+import net.minecraft.world.gen.feature.Feature;
+import net.minecraft.world.gen.feature.FeatureConfig;
 import net.minecraft.world.gen.foliage.FoliagePlacer;
 import net.minecraft.world.gen.foliage.FoliagePlacerType;
 import net.oblivion.OblivionMain;
-import net.oblivion.world.*;
+import net.oblivion.world.HardwoodTreeFoliagePlacer;
+import net.oblivion.world.IronTreeFoliagePlacer;
+import net.oblivion.world.RuneTreeFoliagePlacer;
+import net.oblivion.world.SlimTreeFoliagePlacer;
 import net.oblivion.world.feature.*;
 
 public class WorldInit {
@@ -30,7 +35,7 @@ public class WorldInit {
     public static final Feature<DefaultFeatureConfig> OBLIVION_MONSTER_ROOM = register("oblivion_monster_room", new OblivionDungeonFeature(DefaultFeatureConfig.CODEC));
 
     private static <P extends FoliagePlacer> FoliagePlacerType<P> register(String id, MapCodec<P> codec) {
-        return Registry.register(Registries.FOLIAGE_PLACER_TYPE, id, new FoliagePlacerType<>(codec));
+        return Registry.register(Registries.FOLIAGE_PLACER_TYPE, OblivionMain.identifierOf(id), new FoliagePlacerType<>(codec));
     }
 
     private static <C extends FeatureConfig, F extends Feature<C>> F register(String name, F feature) {

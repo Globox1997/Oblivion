@@ -49,6 +49,7 @@ public class MultiOreBlockEntity extends BlockEntity {
 
     public void decrementDrillCount(@Nullable BlockPos dropStackPos) {
         this.drillCount--;
+        this.markDirty();
         handleMultiOre(dropStackPos);
     }
 

@@ -8,7 +8,6 @@ import net.minecraft.registry.Registry;
 import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.sound.SoundEvent;
 import net.minecraft.sound.SoundEvents;
-import net.minecraft.util.Identifier;
 import net.minecraft.util.Util;
 import net.oblivion.OblivionMain;
 import net.oblivion.init.ItemInit;
@@ -59,7 +58,7 @@ public class OblivionArmorMaterials {
         for (ArmorItem.Type type : ArmorItem.Type.values()) {
             enumMap.put(type, defense.get(type));
         }
-        return Registry.registerReference(Registries.ARMOR_MATERIAL, Identifier.of(id),
+        return Registry.registerReference(Registries.ARMOR_MATERIAL, OblivionMain.identifierOf(id),
                 new ArmorMaterial(enumMap, enchantability, equipSound, repairIngredient, list, toughness, knockbackResistance));
     }
 
