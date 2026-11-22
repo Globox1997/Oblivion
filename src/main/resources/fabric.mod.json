@@ -26,6 +26,9 @@
 		],
         "fabric-datagen": [
 			"net.oblivion.OblivionDataGenerator"
+		],
+		"modmenu": [
+			"net.oblivion.config.ModMenuIntegration"
 		]
 	},
 	"mixins": [

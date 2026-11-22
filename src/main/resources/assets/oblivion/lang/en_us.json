@@ -41,6 +41,7 @@
   "item.oblivion.cooked_boar_meat": "Cooked Boar Meat",
   "item.oblivion.turkey": "Turkey",
   "item.oblivion.cooked_turkey": "Cooked Turkey",
+  "item.oblivion.goblin_ear": "Goblin Ear",
 
   "item.oblivion.elysian_bone": "Elysian Bone",
   "item.oblivion.elysian_bone_meal": "Elysian Bone Meal",
@@ -281,5 +282,21 @@
   "tag.block.oblivion.correct_for_rune_wood": "Correct for Rune Wood",
   "tag.block.oblivion.hardwood_logs": "Hardwood Logs",
   "tag.block.oblivion.hardwood": "Hardwood",
-  "tag.block.oblivion.correct_for_hardwood": "Correct for Hardwood"
+  "tag.block.oblivion.correct_for_hardwood": "Correct for Hardwood",
+
+  "text.autoconfig.oblivion.title": "Oblivion",
+  "text.autoconfig.oblivion.option.guidelightTeleportTicks": "Guidelight Teleport Ticks",
+  "text.autoconfig.oblivion.option.guidelightTeleportTicks.@Tooltip": "Ticks a guidelight charges before teleporting",
+  "text.autoconfig.oblivion.option.guidelightCooldownTicks": "Guidelight Cooldown Ticks",
+  "text.autoconfig.oblivion.option.guidelightCooldownTicks.@Tooltip": "Ticks a guidelight waits after a teleport or activation",
+  "text.autoconfig.oblivion.option.guidelightBaseRadius": "Guidelight Base Radius",
+  "text.autoconfig.oblivion.option.guidelightBaseRadius.@Tooltip": "Radius of the brick base below a guidelight, 3 is a 7x7 base",
+  "text.autoconfig.oblivion.option.guidelightHorizontalRange": "Guidelight Horizontal Range",
+  "text.autoconfig.oblivion.option.guidelightHorizontalRange.@Tooltip": "Horizontal teleport range around a guidelight",
+  "text.autoconfig.oblivion.option.guidelightVerticalRange": "Guidelight Vertical Range",
+  "text.autoconfig.oblivion.option.guidelightVerticalRange.@Tooltip": "Vertical teleport range around a guidelight",
+  "text.autoconfig.oblivion.option.guidelightTeleportNonPlayers": "Guidelight Teleports Mobs",
+  "text.autoconfig.oblivion.option.guidelightTeleportNonPlayers.@Tooltip": "Allow guidelights to teleport mobs and animals",
+  "text.autoconfig.oblivion.option.guidelightBreakExplosionPower": "Guidelight Explosion Power",
+  "text.autoconfig.oblivion.option.guidelightBreakExplosionPower.@Tooltip": "Explosion power when a guidelight breaks in Oblivion, 0 disables it"
 }

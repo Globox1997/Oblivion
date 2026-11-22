@@ -6,6 +6,8 @@ import net.minecraft.component.ComponentType;
 import net.minecraft.component.DataComponentTypes;
 import net.minecraft.component.type.FoodComponent;
 import net.minecraft.component.type.NbtComponent;
+import net.minecraft.entity.effect.StatusEffectInstance;
+import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.fluid.Fluids;
 import net.minecraft.item.*;
 import net.minecraft.registry.Registries;
@@ -167,6 +169,8 @@ public class ItemInit {
     public static final Item COOKED_BOAR_MEAT = register("cooked_boar_meat", new Item(new Item.Settings().food(new FoodComponent.Builder().nutrition(8).saturationModifier(1.6F).build())));
     public static final Item TURKEY = register("turkey", new Item(new Item.Settings().food(new FoodComponent.Builder().nutrition(3).saturationModifier(0.6F).build())));
     public static final Item COOKED_TURKEY = register("cooked_turkey", new Item(new Item.Settings().food(new FoodComponent.Builder().nutrition(7).saturationModifier(1.2F).build())));
+    public static final Item GOBLIN_EAR = register("goblin_ear", new Item(new Item.Settings().food(new FoodComponent.Builder().nutrition(2).saturationModifier(0.1F)
+            .statusEffect(new StatusEffectInstance(StatusEffects.NAUSEA, 200, 0), 0.3F).build())));
 
     public static final Item ELYSIAN_BONE = register("elysian_bone", new Item(new Item.Settings()));
     public static final Item ELYSIAN_BONE_MEAL = register("elysian_bone_meal", new ElysianBoneMeal(new Item.Settings()));

@@ -15,6 +15,7 @@ import net.minecraft.world.World;
 import net.minecraft.world.explosion.Explosion;
 import net.oblivion.block.entity.GuidelightBlockEntity;
 import net.oblivion.init.BlockInit;
+import net.oblivion.init.ConfigInit;
 import net.oblivion.init.WorldInit;
 import net.oblivion.state.GuidelightPersistantState;
 import org.jetbrains.annotations.Nullable;
@@ -50,7 +51,9 @@ public class GuidelightBlock extends BlockWithEntity {
     @Override
     public BlockState onBreak(World world, BlockPos pos, BlockState state, PlayerEntity player) {
         if (!world.isClient() && world.getRegistryKey() == WorldInit.OBLIVION_WORLD) {
-            world.createExplosion(null, Explosion.createDamageSource(world, null), null, pos.getX(), pos.getY(), pos.getZ(), 7.0F, false, World.ExplosionSourceType.BLOCK);
+            if (ConfigInit.CONFIG.guidelightBreakExplosionPower > 0.0F) {
+                world.createExplosion(null, Explosion.createDamageSource(world, null), null, pos.getX(), pos.getY(), pos.getZ(), ConfigInit.CONFIG.guidelightBreakExplosionPower, false, World.ExplosionSourceType.BLOCK);
+            }
             GuidelightPersistantState guidelightPersistantState = GuidelightPersistantState.getGuidelightPersistentState(((ServerWorld) world).getServer());
             if (guidelightPersistantState.getGuidelightPos().equals(pos)) {
                 guidelightPersistantState.setGuidelightPos(BlockPos.ORIGIN);

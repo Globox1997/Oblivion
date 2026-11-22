@@ -25,6 +25,7 @@ import net.minecraft.sound.SoundEvents;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import net.oblivion.init.EntityInit;
+import net.oblivion.init.ItemInit;
 import net.oblivion.init.SoundInit;
 import org.jetbrains.annotations.Nullable;
 
@@ -57,7 +58,7 @@ public class Boar extends AnimalEntity implements Angerable {
         this.goalSelector.add(1, new EscapeDangerGoal(this, 2.0, boar -> boar.isBaby() ? DamageTypeTags.PANIC_CAUSES : DamageTypeTags.PANIC_ENVIRONMENTAL_CAUSES));
         this.goalSelector.add(2, new WanderNearTargetGoal(this, 0.9, 32.0F));
         this.goalSelector.add(2, new AnimalMateGoal(this, 0.8D));
-        this.goalSelector.add(3, new TemptGoal(this, 1.0D, Ingredient.ofItems(Items.SHORT_GRASS, Items.TALL_GRASS, Items.FERN), false));
+        this.goalSelector.add(3, new TemptGoal(this, 1.0D, Ingredient.ofItems(Items.SHORT_GRASS, Items.TALL_GRASS, Items.FERN, ItemInit.GOBLIN_EAR), false));
         this.goalSelector.add(4, new FollowParentGoal(this, 1.2D));
         this.goalSelector.add(6, new WanderAroundFarGoal(this, 1.0D));
         this.goalSelector.add(7, new LookAtEntityGoal(this, PlayerEntity.class, 6.0F));
@@ -110,7 +111,7 @@ public class Boar extends AnimalEntity implements Angerable {
 
     @Override
     public boolean isBreedingItem(ItemStack stack) {
-        return stack.isOf(Items.SHORT_GRASS) || stack.isOf(Items.FERN) || stack.isOf(Items.TALL_GRASS);
+        return stack.isOf(Items.SHORT_GRASS) || stack.isOf(Items.FERN) || stack.isOf(Items.TALL_GRASS) || stack.isOf(ItemInit.GOBLIN_EAR);
     }
 
     @Override

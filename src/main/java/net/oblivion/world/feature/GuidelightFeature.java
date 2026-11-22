@@ -9,6 +9,7 @@ import net.minecraft.world.gen.feature.DefaultFeatureConfig;
 import net.minecraft.world.gen.feature.Feature;
 import net.minecraft.world.gen.feature.util.FeatureContext;
 import net.oblivion.init.BlockInit;
+import net.oblivion.init.ConfigInit;
 
 public class GuidelightFeature extends Feature<DefaultFeatureConfig> {
 
@@ -23,8 +24,8 @@ public class GuidelightFeature extends Feature<DefaultFeatureConfig> {
     }
 
     public static void generate(ServerWorldAccess world, BlockPos pos, boolean breakBlocks) {
-        for (int i = -3; i <= 3; i++) {
-            for (int j = -3; j <= 3; j++) {
+        for (int i = -ConfigInit.CONFIG.guidelightBaseRadius; i <= ConfigInit.CONFIG.guidelightBaseRadius; i++) {
+            for (int j = -ConfigInit.CONFIG.guidelightBaseRadius; j <= ConfigInit.CONFIG.guidelightBaseRadius; j++) {
                 BlockPos blockPos = pos.add(j, 0, i);
                 if (!world.getBlockState(blockPos).isOf(Blocks.STONE_BRICKS)) {
                     if (breakBlocks) {

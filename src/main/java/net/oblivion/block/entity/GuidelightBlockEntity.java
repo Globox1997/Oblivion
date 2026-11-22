@@ -23,6 +23,7 @@ import net.minecraft.world.World;
 import net.oblivion.access.ClientPlayerEntityAccess;
 import net.oblivion.access.ServerPlayerEntityAccess;
 import net.oblivion.init.BlockInit;
+import net.oblivion.init.ConfigInit;
 import net.oblivion.init.TagInit;
 import net.oblivion.init.WorldInit;
 import net.oblivion.network.packet.GuidelightSoundPacket;
@@ -39,10 +40,15 @@ public class GuidelightBlockEntity extends BlockEntity {
 
     private boolean isActive = false;
     private boolean isEntityNearby = false;
-    private int teleportTick = -200;
+    private int teleportTick = -getCooldownTicks();
 
-    public static final int TELEPORT_TICKS = 200;
-    public static final int TELEPORT_COOLDOWN_TICKS = 200;
+    public static int getTeleportTicks() {
+        return ConfigInit.CONFIG.guidelightTeleportTicks;
+    }
+
+    public static int getCooldownTicks() {
+        return ConfigInit.CONFIG.guidelightCooldownTicks;
+    }
 
     private final List<Integer> lastTeleportedIds = new ArrayList<>();
 
@@ -53,7 +59,7 @@ public class GuidelightBlockEntity extends BlockEntity {
 
     public GuidelightBlockEntity(BlockPos pos, BlockState state) {
         super(BlockInit.GUIDELIGHT_BLOCK_ENTITY, pos, state);
-        this.box = new Box(pos).expand(2.5D, 3D, 2.5D);
+        this.box = new Box(pos).expand(ConfigInit.CONFIG.guidelightHorizontalRange, ConfigInit.CONFIG.guidelightVerticalRange, ConfigInit.CONFIG.guidelightHorizontalRange);
     }
 
     @Override
@@ -108,13 +114,13 @@ public class GuidelightBlockEntity extends BlockEntity {
 
     public static void serverTick(World world, BlockPos pos, BlockState state, GuidelightBlockEntity blockEntity) {
         if (world.getTime() % 20 == 0) {
-            for (int i = -3; i <= 3; i++) {
-                for (int u = -3; u <= 3; u++) {
+            for (int i = -ConfigInit.CONFIG.guidelightBaseRadius; i <= ConfigInit.CONFIG.guidelightBaseRadius; i++) {
+                for (int u = -ConfigInit.CONFIG.guidelightBaseRadius; u <= ConfigInit.CONFIG.guidelightBaseRadius; u++) {
                     BlockPos checkPos = pos.down().north(i).east(u);
                     if (!world.getBlockState(checkPos).isIn(TagInit.GUIDELIGHT_BASE_BLOCKS)) {
                         if (blockEntity.isActive()) {
                             blockEntity.setActive(false);
-                            blockEntity.setTeleportTick(-TELEPORT_COOLDOWN_TICKS);
+                            blockEntity.setTeleportTick(-getCooldownTicks());
                             blockEntity.markDirty();
                             world.updateListeners(pos, state, state, 0);
 
@@ -164,7 +170,7 @@ public class GuidelightBlockEntity extends BlockEntity {
 
                 blockEntity.setTeleportTick(blockEntity.getTeleportTick() + 1);
 
-                if (blockEntity.getTeleportTick() == 100 && world.getRegistryKey() != WorldInit.OBLIVION_WORLD) {
+                if (blockEntity.getTeleportTick() == getTeleportTicks() / 2 && world.getRegistryKey() != WorldInit.OBLIVION_WORLD) {
                     ServerWorld oblivion = world.getServer().getWorld(WorldInit.OBLIVION_WORLD);
                     BlockPos ticketPos = GuidelightPersistantState.getGuidelightPersistentState(world.getServer()).getGuidelightPos();
                     if (ticketPos.equals(BlockPos.ORIGIN)) {
@@ -174,7 +180,7 @@ public class GuidelightBlockEntity extends BlockEntity {
                     oblivion.getChunkManager().addTicket(ChunkTicketType.PORTAL, chunkPos, 1, ticketPos);
                 }
 
-                if (blockEntity.getTeleportTick() >= TELEPORT_TICKS) {
+                if (blockEntity.getTeleportTick() >= getTeleportTicks()) {
                     List<Integer> currentEntityIds = new ArrayList<>();
 
                     boolean isInOblivion = world.getRegistryKey() == WorldInit.OBLIVION_WORLD;
@@ -198,7 +204,7 @@ public class GuidelightBlockEntity extends BlockEntity {
                         }
                     }
                     for (LivingEntity livingEntity : world.getEntitiesByClass(LivingEntity.class, blockEntity.box, EntityPredicates.EXCEPT_SPECTATOR)) {
-                        if (!blockEntity.lastTeleportedIds.contains(livingEntity.getId())) {
+                        if (!blockEntity.lastTeleportedIds.contains(livingEntity.getId()) && (livingEntity instanceof ServerPlayerEntity || ConfigInit.CONFIG.guidelightTeleportNonPlayers)) {
                             blockEntity.lastTeleportedIds.add(livingEntity.getId());
 
                             if (livingEntity instanceof ServerPlayerEntity serverPlayerEntity) {
@@ -261,7 +267,7 @@ public class GuidelightBlockEntity extends BlockEntity {
                     }
                     blockEntity.lastTeleportedIds.removeIf(id -> !currentEntityIds.contains(id));
                     blockEntity.teleportSoundPlayers.clear();
-                    blockEntity.setTeleportTick(-TELEPORT_COOLDOWN_TICKS);
+                    blockEntity.setTeleportTick(-getCooldownTicks());
                     blockEntity.setEntityNearby(false);
                     blockEntity.markDirty();
                 }
@@ -317,8 +323,8 @@ public class GuidelightBlockEntity extends BlockEntity {
 
         BlockPos guildelightPos = oblivion.getTopPosition(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, pos);
 
-        for (int i = -3; i <= 3; i++) {
-            for (int j = -3; j <= 3; j++) {
+        for (int i = -ConfigInit.CONFIG.guidelightBaseRadius; i <= ConfigInit.CONFIG.guidelightBaseRadius; i++) {
+            for (int j = -ConfigInit.CONFIG.guidelightBaseRadius; j <= ConfigInit.CONFIG.guidelightBaseRadius; j++) {
                 for (int k = 0; k <= 20; k++) {
                     BlockPos checkPos = guildelightPos.up(2).add(i, k, j);
                     if (!oblivion.getBlockState(checkPos).isAir()) {

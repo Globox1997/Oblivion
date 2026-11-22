@@ -20,7 +20,7 @@ public class RenderUtil {
         BlockPos blockPos = BlockPos.ofFloored(client.player.getX(), client.player.getEyeY(), client.player.getZ());
         float f = LightmapTextureManager.getBrightness(client.player.getWorld().getDimension(), client.player.getWorld().getLightLevel(blockPos));
         RenderSystem.enableBlend();
-        RenderSystem.setShaderColor(f, f, f, (float) teleportTicks / GuidelightBlockEntity.TELEPORT_TICKS);
+        RenderSystem.setShaderColor(f, f, f, (float) teleportTicks / GuidelightBlockEntity.getTeleportTicks());
 
         float m = -client.player.getYaw() / 64.0F;
         float n = client.player.getPitch() / 64.0F;
