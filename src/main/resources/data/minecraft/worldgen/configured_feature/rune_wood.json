@@ -14,7 +14,7 @@
       }
     },
     "foliage_placer": {
-      "type": "minecraft:rune_tree_foliage_placer",
+      "type": "oblivion:rune_tree_foliage_placer",
       "offset": 0,
       "radius": 3
     },

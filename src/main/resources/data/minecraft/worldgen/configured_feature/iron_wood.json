@@ -14,7 +14,7 @@
       }
     },
     "foliage_placer": {
-      "type": "minecraft:iron_tree_foliage_placer",
+      "type": "oblivion:iron_tree_foliage_placer",
       "offset": 0,
       "radius": 3
     },

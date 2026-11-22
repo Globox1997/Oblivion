@@ -9,7 +9,7 @@
       }
     },
     "foliage_placer": {
-      "type": "minecraft:hardwood_tree_foliage_placer",
+      "type": "oblivion:hardwood_tree_foliage_placer",
       "height": 5,
       "offset": 4,
       "radius": 2
