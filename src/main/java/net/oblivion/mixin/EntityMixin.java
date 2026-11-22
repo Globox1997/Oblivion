@@ -24,8 +24,16 @@ public class EntityMixin implements EntityAccess {
     @Unique
     private boolean shimmeringInvisible = false;
 
+    @Unique
+    private boolean shimmeringAppliedInvisibility = false;
+
     @Shadow
     public boolean noClip;
+
+    @Shadow
+    public boolean isInvisible() {
+        return false;
+    }
 
     @Shadow
     private EntityDimensions dimensions;
@@ -68,11 +76,21 @@ public class EntityMixin implements EntityAccess {
 
     @Override
     public void oblivion$setShimmeringInvisible(boolean invisible) {
-        this.shimmeringInvisible = invisible;
-        if (!invisible && (Object) this instanceof LivingEntity livingEntity && livingEntity.hasStatusEffect(StatusEffects.INVISIBILITY)) {
-            invisible = true;
+        if (invisible) {
+            if (!this.shimmeringInvisible) {
+                this.shimmeringInvisible = true;
+                this.shimmeringAppliedInvisibility = !this.isInvisible();
+            }
+            if (this.shimmeringAppliedInvisibility && !this.isInvisible()) {
+                this.setInvisible(true);
+            }
+        } else if (this.shimmeringInvisible) {
+            this.shimmeringInvisible = false;
+            if (this.shimmeringAppliedInvisibility && !((Object) this instanceof LivingEntity livingEntity && livingEntity.hasStatusEffect(StatusEffects.INVISIBILITY))) {
+                this.setInvisible(false);
+            }
+            this.shimmeringAppliedInvisibility = false;
         }
-        this.setInvisible(invisible);
     }
 
     @Override

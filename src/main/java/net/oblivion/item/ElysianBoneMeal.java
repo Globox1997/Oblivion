@@ -27,7 +27,9 @@ public class ElysianBoneMeal extends Item {
         BlockPos blockPos2 = blockPos.offset(context.getSide());
         if (useOnFertilizable(context.getStack(), world, blockPos)) {
             if (!world.isClient()) {
-                context.getPlayer().emitGameEvent(GameEvent.ITEM_INTERACT_FINISH);
+                if (context.getPlayer() != null) {
+                    context.getPlayer().emitGameEvent(GameEvent.ITEM_INTERACT_FINISH);
+                }
                 world.syncWorldEvent(WorldEvents.BONE_MEAL_USED, blockPos, 15);
             }
 
@@ -37,7 +39,9 @@ public class ElysianBoneMeal extends Item {
             boolean bl = blockState.isSideSolidFullSquare(world, blockPos, context.getSide());
             if (bl && BoneMealItem.useOnGround(context.getStack(), world, blockPos2, context.getSide())) {
                 if (!world.isClient()) {
-                    context.getPlayer().emitGameEvent(GameEvent.ITEM_INTERACT_FINISH);
+                    if (context.getPlayer() != null) {
+                        context.getPlayer().emitGameEvent(GameEvent.ITEM_INTERACT_FINISH);
+                    }
                     world.syncWorldEvent(WorldEvents.BONE_MEAL_USED, blockPos2, 15);
                 }
 
@@ -51,7 +55,7 @@ public class ElysianBoneMeal extends Item {
     public static boolean useOnFertilizable(ItemStack stack, World world, BlockPos pos) {
         BlockState state = world.getBlockState(pos);
         if (state.getBlock() instanceof Fertilizable fertilizable && fertilizable.isFertilizable(world, pos, state)) {
-            if (world instanceof ServerWorld ) {
+            if (world instanceof ServerWorld) {
                 if (state.isOf(Blocks.GRASS_BLOCK)) {
                     BlockState blockState = BlockInit.SHIMMERING_GRASS.getDefaultState();
                     for (BlockPos blockPos : BlockPos.iterateOutwards(pos, 5, 3, 5)) {

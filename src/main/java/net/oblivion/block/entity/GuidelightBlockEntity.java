@@ -166,8 +166,12 @@ public class GuidelightBlockEntity extends BlockEntity {
 
                 if (blockEntity.getTeleportTick() == 100 && world.getRegistryKey() != WorldInit.OBLIVION_WORLD) {
                     ServerWorld oblivion = world.getServer().getWorld(WorldInit.OBLIVION_WORLD);
-                    ChunkPos chunkPos = new ChunkPos(ChunkSectionPos.getSectionCoord(pos.getX()), ChunkSectionPos.getSectionCoord(pos.getZ()));
-                    oblivion.getChunkManager().addTicket(ChunkTicketType.PORTAL, chunkPos, 1, chunkPos.getStartPos());
+                    BlockPos ticketPos = GuidelightPersistantState.getGuidelightPersistentState(world.getServer()).getGuidelightPos();
+                    if (ticketPos.equals(BlockPos.ORIGIN)) {
+                        ticketPos = pos;
+                    }
+                    ChunkPos chunkPos = new ChunkPos(ticketPos);
+                    oblivion.getChunkManager().addTicket(ChunkTicketType.PORTAL, chunkPos, 1, ticketPos);
                 }
 
                 if (blockEntity.getTeleportTick() >= TELEPORT_TICKS) {

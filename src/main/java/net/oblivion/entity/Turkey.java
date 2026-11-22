@@ -118,6 +118,7 @@ public class Turkey extends AnimalEntity implements Saddleable {
                         spawnPlayerReactionParticles(false);
                     }
                 }
+                this.playerFavoriteMap.values().removeIf(value -> value <= 0);
             } else if (this.getFirstPassenger() != null) {
                 this.getFirstPassenger().stopRiding();
                 spawnPlayerReactionParticles(false);
@@ -173,7 +174,7 @@ public class Turkey extends AnimalEntity implements Saddleable {
                     this.playerFavoriteMap.put(player.getUuid(), stack.get(DataComponentTypes.FOOD).nutrition() * 10);
                 }
                 spawnPlayerReactionParticles(true);
-                stack.decrement(1);
+                stack.decrementUnlessCreative(1, player);
             }
 
             return ActionResult.success(this.getWorld().isClient());
