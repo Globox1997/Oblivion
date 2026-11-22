@@ -136,27 +136,24 @@ public class ItemInit {
     //        new AnimalArmorItem(OblivionArmorMaterials.FIERY_NETHERITE, AnimalArmorItem.Type.EQUESTRIAN, false, new Item.Settings().maxCount(1)));
 
     public static final Item SOLARITE_UPGRADE_SMITHING_TEMPLATE = register("solarite_upgrade_smithing_template",
-            new SmithingTemplateItem(Text.translatable("item.minecraft.smithing_template.solarite_upgrade.applies_to").formatted(Formatting.BLUE),
-                    Text.translatable("item.minecraft.smithing_template.solarite_upgrade.ingredients").formatted(Formatting.BLUE),
-                    Text.translatable("item.oblivion.solarite_upgrade").formatted(Formatting.GRAY), Text.translatable("item.smithing_template.solarite_upgrade.base_slot_description"),
-                    Text.translatable("item.oblivion.smithing_template.solarite_upgrade.additions_slot_description"), List.of(Identifier.of("item/empty_armor_slot_helmet"),
-                    Identifier.of("item/empty_armor_slot_chestplate"), Identifier.of("item/empty_armor_slot_leggings"), Identifier.of("item/empty_armor_slot_boots")),
+            new SmithingTemplateItem(Text.translatable("item.oblivion.smithing_template.solarite_upgrade.applies_to").formatted(Formatting.BLUE),
+                    Text.translatable("item.oblivion.smithing_template.solarite_upgrade.ingredients").formatted(Formatting.BLUE),
+                    Text.translatable("item.oblivion.solarite_upgrade").formatted(Formatting.GRAY), Text.translatable("item.oblivion.smithing_template.solarite_upgrade.base_slot_description"),
+                    Text.translatable("item.oblivion.smithing_template.solarite_upgrade.additions_slot_description"), getUpgradeEmptyBaseSlotTextures(),
                     List.of(Identifier.ofVanilla("item/empty_slot_ingot"))));
 
     public static final Item SCARLET_UPGRADE_SMITHING_TEMPLATE = register("scarlet_upgrade_smithing_template",
-            new SmithingTemplateItem(Text.translatable("item.minecraft.smithing_template.scarlet_upgrade.applies_to").formatted(Formatting.BLUE),
-                    Text.translatable("item.minecraft.smithing_template.scarlet_upgrade.ingredients").formatted(Formatting.BLUE),
-                    Text.translatable("item.oblivion.scarlet_upgrade").formatted(Formatting.GRAY), Text.translatable("item.smithing_template.scarlet_upgrade.base_slot_description"),
-                    Text.translatable("item.oblivion.smithing_template.scarlet_upgrade.additions_slot_description"), List.of(Identifier.of("item/empty_armor_slot_helmet"),
-                    Identifier.of("item/empty_armor_slot_chestplate"), Identifier.of("item/empty_armor_slot_leggings"), Identifier.of("item/empty_armor_slot_boots")),
+            new SmithingTemplateItem(Text.translatable("item.oblivion.smithing_template.scarlet_upgrade.applies_to").formatted(Formatting.BLUE),
+                    Text.translatable("item.oblivion.smithing_template.scarlet_upgrade.ingredients").formatted(Formatting.BLUE),
+                    Text.translatable("item.oblivion.scarlet_upgrade").formatted(Formatting.GRAY), Text.translatable("item.oblivion.smithing_template.scarlet_upgrade.base_slot_description"),
+                    Text.translatable("item.oblivion.smithing_template.scarlet_upgrade.additions_slot_description"), getUpgradeEmptyBaseSlotTextures(),
                     List.of(Identifier.ofVanilla("item/empty_slot_ingot"))));
 
     public static final Item FIERY_NETHERITE_UPGRADE_SMITHING_TEMPLATE = register("fiery_netherite_upgrade_smithing_template",
-            new SmithingTemplateItem(Text.translatable("item.minecraft.smithing_template.fiery_netherite_upgrade.applies_to").formatted(Formatting.BLUE),
-                    Text.translatable("item.minecraft.smithing_template.fiery_netherite_upgrade.ingredients").formatted(Formatting.BLUE),
-                    Text.translatable("item.oblivion.fiery_netherite_upgrade").formatted(Formatting.GRAY), Text.translatable("item.smithing_template.fiery_netherite_upgrade.base_slot_description"),
-                    Text.translatable("item.oblivion.smithing_template.fiery_netherite_upgrade.additions_slot_description"), List.of(Identifier.of("item/empty_armor_slot_helmet"),
-                    Identifier.of("item/empty_armor_slot_chestplate"), Identifier.of("item/empty_armor_slot_leggings"), Identifier.of("item/empty_armor_slot_boots")),
+            new SmithingTemplateItem(Text.translatable("item.oblivion.smithing_template.fiery_netherite_upgrade.applies_to").formatted(Formatting.BLUE),
+                    Text.translatable("item.oblivion.smithing_template.fiery_netherite_upgrade.ingredients").formatted(Formatting.BLUE),
+                    Text.translatable("item.oblivion.fiery_netherite_upgrade").formatted(Formatting.GRAY), Text.translatable("item.oblivion.smithing_template.fiery_netherite_upgrade.base_slot_description"),
+                    Text.translatable("item.oblivion.smithing_template.fiery_netherite_upgrade.additions_slot_description"), getUpgradeEmptyBaseSlotTextures(),
                     List.of(OblivionMain.identifierOf("item/empty_slot_fiery_netherite_ingot"))));
 
     public static final Item PIRANHA_BUCKET = register("piranha_bucket", new EntityBucketItem(
@@ -189,6 +186,12 @@ public class ItemInit {
     private static Item register(Identifier id, Item item) {
         ItemGroupEvents.modifyEntriesEvent(OBLIVION_ITEM_GROUP).register(entries -> entries.add(item));
         return Registry.register(Registries.ITEM, id, item);
+    }
+
+    private static List<Identifier> getUpgradeEmptyBaseSlotTextures() {
+        return List.of(Identifier.ofVanilla("item/empty_armor_slot_helmet"), Identifier.ofVanilla("item/empty_slot_sword"), Identifier.ofVanilla("item/empty_armor_slot_chestplate"),
+                Identifier.ofVanilla("item/empty_slot_pickaxe"), Identifier.ofVanilla("item/empty_armor_slot_leggings"), Identifier.ofVanilla("item/empty_slot_axe"),
+                Identifier.ofVanilla("item/empty_armor_slot_boots"), Identifier.ofVanilla("item/empty_slot_hoe"), Identifier.ofVanilla("item/empty_slot_shovel"));
     }
 
     private static <T> ComponentType<T> registerComponent(String id, UnaryOperator<ComponentType.Builder<T>> builderOperator) {
