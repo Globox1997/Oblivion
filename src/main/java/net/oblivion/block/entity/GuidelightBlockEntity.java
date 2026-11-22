@@ -223,6 +223,7 @@ public class GuidelightBlockEntity extends BlockEntity {
                                     } else {
                                         teleportPos = serverPlayerEntity.getPos().subtract(pos.getX(), pos.getY(), pos.getZ()).add(guidelightPos.getX(), guidelightPos.getY(), guidelightPos.getZ());
                                     }
+                                    ((ServerPlayerEntityAccess) serverPlayerEntity).setGuidelightBlockPos(pos);
                                     serverPlayerEntity.teleportTo(new TeleportTarget(((ServerWorld) world).getServer().getWorld(WorldInit.OBLIVION_WORLD), teleportPos, Vec3d.ZERO, serverPlayerEntity.getYaw(), serverPlayerEntity.getPitch(), TeleportTarget.NO_OP));
 
                                 }

@@ -56,13 +56,15 @@ public class DrillBlockEntity extends BlockEntity {
     }
 
     public static void serverTick(World world, BlockPos pos, BlockState state, DrillBlockEntity blockEntity) {
+        int previousTicksActive = blockEntity.ticksActive;
         if (state.get(DrillBlock.POWERED)) {
             BlockPos facingBlockPos = pos.offset(state.get(DrillBlock.FACING));
             BlockState facingBlockState = world.getBlockState(facingBlockPos);
-            if (!facingBlockState.isAir()) {
+            float hardness = facingBlockState.getHardness(world, facingBlockPos);
+            if (!facingBlockState.isAir() && hardness >= 0.0F) {
                 blockEntity.ticksActive++;
                 if (blockEntity.ticksActive % 1200 == 0) {
-                    if ((int) (facingBlockState.getHardness(world, facingBlockPos) * 15) <= blockEntity.ticksActive) {
+                    if ((int) (hardness * 15) <= blockEntity.ticksActive) {
                         if (facingBlockState.getBlock() instanceof MultiOreBlock && world.getBlockEntity(facingBlockPos) instanceof MultiOreBlockEntity multiOreBlockEntity) {
                             multiOreBlockEntity.decrementDrillCount(pos.offset(state.get(DrillBlock.FACING).getOpposite()));
                         } else if (facingBlockState.isFullCube(world, facingBlockPos) && facingBlockState.isSolidBlock(world, facingBlockPos)) {
@@ -76,6 +78,9 @@ public class DrillBlockEntity extends BlockEntity {
             }
         } else if (blockEntity.ticksActive > 0) {
             blockEntity.ticksActive = 0;
+        }
+        if (previousTicksActive != blockEntity.ticksActive) {
+            blockEntity.markDirty();
         }
     }
 

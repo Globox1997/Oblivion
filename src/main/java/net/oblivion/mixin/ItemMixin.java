@@ -3,6 +3,8 @@ package net.oblivion.mixin;
 import net.minecraft.block.BlockState;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.item.ShearsItem;
+import net.minecraft.registry.tag.BlockTags;
 import net.minecraft.registry.tag.ItemTags;
 import net.oblivion.init.TagInit;
 import org.spongepowered.asm.mixin.Mixin;
@@ -26,6 +28,8 @@ public class ItemMixin {
             } else if (state.isIn(TagInit.HARDWOOD)) {
                 info.setReturnValue(stack.isIn(TagInit.CORRECT_FOR_HARDWOOD));
             }
+        } else if (stack.getItem() instanceof ShearsItem && state.isIn(BlockTags.LEAVES)) {
+            info.setReturnValue(true);
         }
     }
 }
