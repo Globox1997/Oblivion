@@ -161,15 +161,19 @@ public class Shroom extends HostileEntity {
 
     @Override
     public boolean damage(DamageSource source, float amount) {
-        if (!this.getWorld().isClient() && source.getAttacker() != null && source.isDirect() && this.getRandom().nextFloat() < 0.2f) {
-            AreaEffectCloudEntity areaEffectCloudEntity = new AreaEffectCloudEntity(this.getWorld(), this.getX(), this.getY(), this.getZ());
-            areaEffectCloudEntity.setRadius(2.5F + this.getRandom().nextInt(4));
-            areaEffectCloudEntity.setRadiusOnUse(-0.5F);
-            areaEffectCloudEntity.setWaitTime(10);
-            areaEffectCloudEntity.setDuration(areaEffectCloudEntity.getDuration() / 3);
-            areaEffectCloudEntity.setRadiusGrowth(-areaEffectCloudEntity.getRadius() / (float) areaEffectCloudEntity.getDuration());
-            areaEffectCloudEntity.addEffect(new StatusEffectInstance(StatusEffects.POISON, 100 + this.getRandom().nextInt(60), this.getRandom().nextInt(2) + (this.dataTracker.get(MUSHROOMS) ? 1 : 0)));
-            this.getWorld().spawnEntity(areaEffectCloudEntity);
+        if (!this.getWorld().isClient() && source.getAttacker() != null && source.isDirect()) {
+            if (this.getRandom().nextFloat() < 0.2f) {
+                AreaEffectCloudEntity areaEffectCloudEntity = new AreaEffectCloudEntity(this.getWorld(), this.getX(), this.getY(), this.getZ());
+                areaEffectCloudEntity.setRadius(2.5F + this.getRandom().nextInt(4));
+                areaEffectCloudEntity.setRadiusOnUse(-0.5F);
+                areaEffectCloudEntity.setWaitTime(10);
+                areaEffectCloudEntity.setDuration(areaEffectCloudEntity.getDuration() / 3);
+                areaEffectCloudEntity.setRadiusGrowth(-areaEffectCloudEntity.getRadius() / (float) areaEffectCloudEntity.getDuration());
+                areaEffectCloudEntity.addEffect(new StatusEffectInstance(StatusEffects.POISON, 100 + this.getRandom().nextInt(60), this.getRandom().nextInt(2) + (this.dataTracker.get(MUSHROOMS) ? 1 : 0)));
+                this.getWorld().spawnEntity(areaEffectCloudEntity);
+            } else if (this.getRandom().nextFloat() < 0.05f && source.getAttacker() instanceof LivingEntity livingEntity) {
+                livingEntity.addStatusEffect(new StatusEffectInstance(StatusEffects.NAUSEA, 30 + this.getRandom().nextInt(60), 0));
+            }
         }
         return super.damage(source, amount);
     }
