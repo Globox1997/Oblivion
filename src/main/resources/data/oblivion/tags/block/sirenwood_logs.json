@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "oblivion:sirenwood_log",
+    "oblivion:sirenwood",
+    "oblivion:stripped_sirenwood_log",
+    "oblivion:stripped_sirenwood"
+  ]
+}

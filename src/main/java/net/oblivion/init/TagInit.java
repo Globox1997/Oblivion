@@ -35,6 +35,10 @@ public class TagInit {
     public static final TagKey<Block> HARDWOOD = TagKey.of(RegistryKeys.BLOCK, OblivionMain.identifierOf("hardwood"));
     public static final TagKey<Item> CORRECT_FOR_HARDWOOD = TagKey.of(RegistryKeys.ITEM, OblivionMain.identifierOf("correct_for_hardwood"));
 
+    public static final TagKey<Block> SIRENWOOD_LOGS = TagKey.of(RegistryKeys.BLOCK, OblivionMain.identifierOf("sirenwood_logs"));
+    public static final TagKey<Block> SIRENWOOD = TagKey.of(RegistryKeys.BLOCK, OblivionMain.identifierOf("sirenwood"));
+    public static final TagKey<Item> CORRECT_FOR_SIRENWOOD = TagKey.of(RegistryKeys.ITEM, OblivionMain.identifierOf("correct_for_sirenwood"));
+
     public static final TagKey<Item> GOBLIN_HOLDABLE = TagKey.of(RegistryKeys.ITEM, OblivionMain.identifierOf("goblin_holdable"));
 
     public static void init(){

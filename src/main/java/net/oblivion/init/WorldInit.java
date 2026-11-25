@@ -11,11 +11,9 @@ import net.minecraft.world.gen.feature.Feature;
 import net.minecraft.world.gen.feature.FeatureConfig;
 import net.minecraft.world.gen.foliage.FoliagePlacer;
 import net.minecraft.world.gen.foliage.FoliagePlacerType;
+import net.minecraft.world.gen.trunk.TrunkPlacerType;
 import net.oblivion.OblivionMain;
-import net.oblivion.world.HardwoodTreeFoliagePlacer;
-import net.oblivion.world.IronTreeFoliagePlacer;
-import net.oblivion.world.RuneTreeFoliagePlacer;
-import net.oblivion.world.SlimTreeFoliagePlacer;
+import net.oblivion.world.*;
 import net.oblivion.world.feature.*;
 
 public class WorldInit {
@@ -26,6 +24,9 @@ public class WorldInit {
     public static final FoliagePlacerType<IronTreeFoliagePlacer> IRON_TREE_FOLIAGE_PLACER = register("iron_tree_foliage_placer", IronTreeFoliagePlacer.CODEC);
     public static final FoliagePlacerType<RuneTreeFoliagePlacer> RUNE_TREE_FOLIAGE_PLACER = register("rune_tree_foliage_placer", RuneTreeFoliagePlacer.CODEC);
     public static final FoliagePlacerType<HardwoodTreeFoliagePlacer> HARDWOOD_TREE_FOLIAGE_PLACER = register("hardwood_tree_foliage_placer", HardwoodTreeFoliagePlacer.CODEC);
+    public static final FoliagePlacerType<SirenwoodTreeFoliagePlacer> SIRENWOOD_TREE_FOLIAGE_PLACER = register("sirenwood_tree_foliage_placer", SirenwoodTreeFoliagePlacer.CODEC);
+
+    public static final TrunkPlacerType<SirenwoodTrunkPlacer> SIRENWOOD_TRUNK_PLACER = Registry.register(Registries.TRUNK_PLACER_TYPE, OblivionMain.identifierOf("sirenwood_trunk_placer"), new TrunkPlacerType<>(SirenwoodTrunkPlacer.CODEC));
 
     public static final Feature<OblivionOreFeatureConfig> OBLIVION_ORE = register("oblivion_ore", new OblivionOreFeature(OblivionOreFeatureConfig.CODEC));
     public static final Feature<QuicksandFeatureConfig> QUICKSAND = register("quicksand", new QuicksandFeature(QuicksandFeatureConfig.CODEC));

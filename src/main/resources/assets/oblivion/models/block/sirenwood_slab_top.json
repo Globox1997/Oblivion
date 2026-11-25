@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "oblivion:block/sirenwood_planks",
+    "side": "oblivion:block/sirenwood_planks",
+    "top": "oblivion:block/sirenwood_planks"
+  }
+}

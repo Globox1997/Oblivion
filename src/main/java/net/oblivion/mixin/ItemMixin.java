@@ -27,6 +27,8 @@ public class ItemMixin {
                 info.setReturnValue(stack.isIn(TagInit.CORRECT_FOR_RUNE_WOOD));
             } else if (state.isIn(TagInit.HARDWOOD)) {
                 info.setReturnValue(stack.isIn(TagInit.CORRECT_FOR_HARDWOOD));
+            } else if (state.isIn(TagInit.SIRENWOOD)) {
+                info.setReturnValue(stack.isIn(TagInit.CORRECT_FOR_SIRENWOOD));
             }
         } else if (stack.getItem() instanceof ShearsItem && state.isIn(BlockTags.LEAVES)) {
             info.setReturnValue(true);

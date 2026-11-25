@@ -51,6 +51,12 @@ public class TagLoader {
                     hardWood.add(entry.getKey());
                 }
             }
+            FabricTagBuilder sirenwood = getOrCreateTagBuilder(TagInit.SIRENWOOD);
+            for (Map.Entry<Block, Integer> entry : BlockInit.WOOD_BLOCKS.entrySet()) {
+                if (entry.getValue() == 4) {
+                    sirenwood.add(entry.getKey());
+                }
+            }
             FabricTagBuilder pickaxeMineable = getOrCreateTagBuilder(BlockTags.PICKAXE_MINEABLE);
             pickaxeMineable.add(BlockInit.FIERY_NETHERITE_BLOCK);
             pickaxeMineable.add(BlockInit.DRILL);

@@ -49,6 +49,8 @@
     [
       "minecraft:glow_lichen",
       "minecraft:trees_water",
+      "oblivion:sirenwood_trees_deep",
+      "oblivion:sirenwood_trees",
       "minecraft:flower_default",
       "oblivion:patch_oblivion_grass_plains",
       "minecraft:brown_mushroom_normal",

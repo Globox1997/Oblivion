@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "oblivion:block/sirenwood_slab"
+    },
+    "type=double": {
+      "model": "oblivion:block/sirenwood_planks"
+    },
+    "type=top": {
+      "model": "oblivion:block/sirenwood_slab_top"
+    }
+  }
+}

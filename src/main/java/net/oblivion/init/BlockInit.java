@@ -36,16 +36,19 @@ public class BlockInit {
     public static final BlockSetType SILVER_BIRCH_SET_TYPE = new BlockSetTypeBuilder().register(OblivionMain.identifierOf("silver_birch"));
     public static final BlockSetType RUNE_WOOD_SET_TYPE = new BlockSetTypeBuilder().register(OblivionMain.identifierOf("rune_wood"));
     public static final BlockSetType HARDWOOD_SET_TYPE = new BlockSetTypeBuilder().register(OblivionMain.identifierOf("hardwood"));
+    public static final BlockSetType SIRENWOOD_SET_TYPE = new BlockSetTypeBuilder().register(OblivionMain.identifierOf("sirenwood"));
 
     public static final WoodType IRON_WOOD_TYPE = new WoodTypeBuilder().register(OblivionMain.identifierOf("iron_wood"), IRON_WOOD_SET_TYPE);
     public static final WoodType SILVER_BIRCH_TYPE = new WoodTypeBuilder().register(OblivionMain.identifierOf("silver_birch"), SILVER_BIRCH_SET_TYPE);
     public static final WoodType RUNE_WOOD_TYPE = new WoodTypeBuilder().register(OblivionMain.identifierOf("rune_wood"), RUNE_WOOD_SET_TYPE);
     public static final WoodType HARDWOOD_TYPE = new WoodTypeBuilder().register(OblivionMain.identifierOf("hardwood"), HARDWOOD_SET_TYPE);
+    public static final WoodType SIRENWOOD_TYPE = new WoodTypeBuilder().register(OblivionMain.identifierOf("sirenwood"), SIRENWOOD_SET_TYPE);
 
     public static final SaplingGenerator IRON_WOOD_SAPLING_GENERATOR = new SaplingGenerator("iron_wood", Optional.empty(), Optional.of(ConfiguredFeatures.of("iron_wood")), Optional.empty());
     public static final SaplingGenerator SILVER_BIRCH_SAPLING_GENERATOR = new SaplingGenerator("silver_birch", Optional.empty(), Optional.of(ConfiguredFeatures.of("silver_birch")), Optional.empty());
     public static final SaplingGenerator RUNE_WOOD_SAPLING_GENERATOR = new SaplingGenerator("rune_wood", Optional.empty(), Optional.of(ConfiguredFeatures.of("rune_wood")), Optional.empty());
     public static final SaplingGenerator HARDWOOD_SAPLING_GENERATOR = new SaplingGenerator("hardwood", Optional.empty(), Optional.of(ConfiguredFeatures.of("hardwood")), Optional.empty());
+    public static final SaplingGenerator SIRENWOOD_SAPLING_GENERATOR = new SaplingGenerator("sirenwood", Optional.empty(), Optional.of(ConfiguredFeatures.of("sirenwood")), Optional.empty());
 
     public static final Block IRON_WOOD_PLANKS = register("iron_wood_planks", 0, true, false, new Block(AbstractBlock.Settings.create().mapColor(MapColor.BROWN).instrument(NoteBlockInstrument.BASS).strength(4.0F, 6.0F).sounds(BlockSoundGroup.WOOD).burnable().requiresTool()));
     public static final Block IRON_WOOD_SAPLING = register("iron_wood_sapling", 0, true, false, new SaplingBlock(IRON_WOOD_SAPLING_GENERATOR, AbstractBlock.Settings.create().mapColor(MapColor.PINK).noCollision().ticksRandomly().breakInstantly().sounds(BlockSoundGroup.CHERRY_SAPLING).pistonBehavior(PistonBehavior.DESTROY)));
@@ -130,6 +133,27 @@ public class BlockInit {
     public static final Block HARDWOOD_FENCE_GATE = register("hardwood_fence_gate", 3, true, false, new FenceGateBlock(HARDWOOD_TYPE, AbstractBlock.Settings.create().mapColor(HARDWOOD_PLANKS.getDefaultMapColor()).solid().instrument(NoteBlockInstrument.BASS).strength(4.0F, 6.0F).burnable().requiresTool()));
     public static final Block HARDWOOD_FENCE = register("hardwood_fence", 3, true, false, new FenceBlock(AbstractBlock.Settings.create().mapColor(HARDWOOD_PLANKS.getDefaultMapColor()).instrument(NoteBlockInstrument.BASS).strength(4.0F, 6.0F).burnable().sounds(BlockSoundGroup.WOOD).requiresTool()));
     public static final Block HARDWOOD_DOOR = register("hardwood_door", 3, true, false, new DoorBlock(HARDWOOD_SET_TYPE, AbstractBlock.Settings.create().mapColor(HARDWOOD_PLANKS.getDefaultMapColor()).instrument(NoteBlockInstrument.BASS).strength(6.0F).nonOpaque().burnable().pistonBehavior(PistonBehavior.DESTROY).requiresTool()));
+
+    public static final Block SIRENWOOD_PLANKS = register("sirenwood_planks", 4, true, false, new Block(AbstractBlock.Settings.create().mapColor(MapColor.BROWN).instrument(NoteBlockInstrument.BASS).strength(4.0F, 6.0F).sounds(BlockSoundGroup.WOOD).burnable().requiresTool()));
+    public static final Block SIRENWOOD_SAPLING = register("sirenwood_sapling", 4, true, false, new SirenwoodSaplingBlock(SIRENWOOD_SAPLING_GENERATOR, AbstractBlock.Settings.create().mapColor(MapColor.PINK).noCollision().ticksRandomly().breakInstantly().sounds(BlockSoundGroup.CHERRY_SAPLING).pistonBehavior(PistonBehavior.DESTROY)));
+    public static final Block SIRENWOOD_LOG = register("sirenwood_log", 4, true, false, new PillarBlock(AbstractBlock.Settings.create().mapColor(state -> state.get(PillarBlock.AXIS) == Direction.Axis.Y ? MapColor.BROWN : MapColor.TERRACOTTA_GRAY).instrument(NoteBlockInstrument.BASS).strength(4.0F).sounds(BlockSoundGroup.WOOD).burnable().requiresTool()));
+    public static final Block STRIPPED_SIRENWOOD_LOG = register("stripped_sirenwood_log", 4, true, false, new PillarBlock(AbstractBlock.Settings.create().mapColor(state -> state.get(PillarBlock.AXIS) == Direction.Axis.Y ? MapColor.BROWN : MapColor.TERRACOTTA_GRAY).instrument(NoteBlockInstrument.BASS).strength(4.0F).sounds(BlockSoundGroup.WOOD).burnable().requiresTool()));
+    public static final Block SIRENWOOD = register("sirenwood", 4, true, false, new PillarBlock(AbstractBlock.Settings.create().mapColor(MapColor.TERRACOTTA_GRAY).instrument(NoteBlockInstrument.BASS).strength(4.0F).sounds(BlockSoundGroup.WOOD).burnable().requiresTool()));
+    public static final Block STRIPPED_SIRENWOOD = register("stripped_sirenwood", 4, true, false, new PillarBlock(AbstractBlock.Settings.create().mapColor(MapColor.TERRACOTTA_PINK).instrument(NoteBlockInstrument.BASS).strength(4.0F).sounds(BlockSoundGroup.WOOD).burnable().requiresTool()));
+    public static final Block SIRENWOOD_LEAVES = register("sirenwood_leaves", 4, true, false, new LeavesBlock(AbstractBlock.Settings.create().mapColor(MapColor.PINK).strength(0.4F).ticksRandomly().sounds(BlockSoundGroup.CHERRY_LEAVES).nonOpaque().allowsSpawning(Blocks::canSpawnOnLeaves).suffocates(Blocks::never).blockVision(Blocks::never).burnable().pistonBehavior(PistonBehavior.DESTROY).solidBlock(Blocks::never).requiresTool()));
+    public static final Block SIRENWOOD_SIGN = register("sirenwood_sign", 4, true, false, new SignBlock(SIRENWOOD_TYPE, AbstractBlock.Settings.create().mapColor(SIRENWOOD_PLANKS.getDefaultMapColor()).solid().instrument(NoteBlockInstrument.BASS).noCollision().strength(2.0F).burnable().requiresTool()));
+    public static final Block SIRENWOOD_WALL_SIGN = register("sirenwood_wall_sign", 4, false, false, new WallSignBlock(SIRENWOOD_TYPE, AbstractBlock.Settings.create().mapColor(SIRENWOOD_LOG.getDefaultMapColor()).solid().instrument(NoteBlockInstrument.BASS).noCollision().strength(2.0F).dropsLike(SIRENWOOD_SIGN).burnable().requiresTool()));
+    public static final Block SIRENWOOD_HANGING_SIGN = register("sirenwood_hanging_sign", 4, true, false, new HangingSignBlock(SIRENWOOD_TYPE, AbstractBlock.Settings.create().mapColor(MapColor.TERRACOTTA_PINK).solid().instrument(NoteBlockInstrument.BASS).noCollision().strength(2.0F).burnable().requiresTool()));
+    public static final Block SIRENWOOD_WALL_HANGING_SIGN = register("sirenwood_wall_hanging_sign", 4, false, false, new WallHangingSignBlock(SIRENWOOD_TYPE, AbstractBlock.Settings.create().mapColor(MapColor.TERRACOTTA_PINK).solid().instrument(NoteBlockInstrument.BASS).noCollision().strength(2.0F).burnable().dropsLike(SIRENWOOD_HANGING_SIGN).requiresTool()));
+    public static final Block SIRENWOOD_PRESSURE_PLATE = register("sirenwood_pressure_plate", 4, true, false, new PressurePlateBlock(SIRENWOOD_SET_TYPE, AbstractBlock.Settings.create().mapColor(SIRENWOOD_PLANKS.getDefaultMapColor()).solid().instrument(NoteBlockInstrument.BASS).noCollision().strength(1.0F).burnable().pistonBehavior(PistonBehavior.DESTROY).requiresTool()));
+    public static final Block SIRENWOOD_TRAPDOOR = register("sirenwood_trapdoor", 4, true, false, new TrapdoorBlock(SIRENWOOD_SET_TYPE, AbstractBlock.Settings.create().mapColor(MapColor.BROWN).instrument(NoteBlockInstrument.BASS).strength(6.0F).nonOpaque().allowsSpawning(Blocks::never).burnable().requiresTool()));
+    public static final Block POTTED_SIRENWOOD_SAPLING = register("potted_sirenwood_sapling", 4, false, false, Blocks.createFlowerPotBlock(SIRENWOOD_SAPLING));
+    public static final Block SIRENWOOD_BUTTON = register("sirenwood_button", 4, true, false, new ButtonBlock(SIRENWOOD_SET_TYPE, 30, AbstractBlock.Settings.create().noCollision().strength(0.5F).pistonBehavior(PistonBehavior.DESTROY).requiresTool()));
+    public static final Block SIRENWOOD_STAIRS = register("sirenwood_stairs", 4, true, false, createStairsBlock(SIRENWOOD_PLANKS));
+    public static final Block SIRENWOOD_SLAB = register("sirenwood_slab", 4, true, false, new SlabBlock(AbstractBlock.Settings.create().mapColor(MapColor.BROWN).instrument(NoteBlockInstrument.BASS).strength(4.0F, 6.0F).sounds(BlockSoundGroup.WOOD).burnable().requiresTool()));
+    public static final Block SIRENWOOD_FENCE_GATE = register("sirenwood_fence_gate", 4, true, false, new FenceGateBlock(SIRENWOOD_TYPE, AbstractBlock.Settings.create().mapColor(SIRENWOOD_PLANKS.getDefaultMapColor()).solid().instrument(NoteBlockInstrument.BASS).strength(4.0F, 6.0F).burnable().requiresTool()));
+    public static final Block SIRENWOOD_FENCE = register("sirenwood_fence", 4, true, false, new FenceBlock(AbstractBlock.Settings.create().mapColor(SIRENWOOD_PLANKS.getDefaultMapColor()).instrument(NoteBlockInstrument.BASS).strength(4.0F, 6.0F).burnable().sounds(BlockSoundGroup.WOOD).requiresTool()));
+    public static final Block SIRENWOOD_DOOR = register("sirenwood_door", 4, true, false, new DoorBlock(SIRENWOOD_SET_TYPE, AbstractBlock.Settings.create().mapColor(SIRENWOOD_PLANKS.getDefaultMapColor()).instrument(NoteBlockInstrument.BASS).strength(6.0F).nonOpaque().burnable().pistonBehavior(PistonBehavior.DESTROY).requiresTool()));
 
     public static final Block DRILL = register("drill", -1, true, false, new DrillBlock(AbstractBlock.Settings.copy(Blocks.BARREL).nonOpaque().pistonBehavior(PistonBehavior.IGNORE)));
     public static final Block GUIDELIGHT = register("guidelight", -1, true, false, new GuidelightBlock(AbstractBlock.Settings.copy(Blocks.BEACON).strength(240.0f, 3600.0f)));
@@ -238,6 +262,11 @@ public class BlockInit {
         BlockEntityType.HANGING_SIGN.addSupportedBlock(HARDWOOD_HANGING_SIGN);
         BlockEntityType.HANGING_SIGN.addSupportedBlock(HARDWOOD_WALL_HANGING_SIGN);
 
+        BlockEntityType.SIGN.addSupportedBlock(SIRENWOOD_SIGN);
+        BlockEntityType.SIGN.addSupportedBlock(SIRENWOOD_WALL_SIGN);
+        BlockEntityType.HANGING_SIGN.addSupportedBlock(SIRENWOOD_HANGING_SIGN);
+        BlockEntityType.HANGING_SIGN.addSupportedBlock(SIRENWOOD_WALL_HANGING_SIGN);
+
         StrippableBlockRegistry.register(IRON_WOOD, STRIPPED_IRON_WOOD);
         StrippableBlockRegistry.register(IRON_WOOD_LOG, STRIPPED_IRON_WOOD_LOG);
         StrippableBlockRegistry.register(SILVER_BIRCH, STRIPPED_SILVER_BIRCH);
@@ -246,6 +275,8 @@ public class BlockInit {
         StrippableBlockRegistry.register(RUNE_WOOD_LOG, STRIPPED_RUNE_WOOD_LOG);
         StrippableBlockRegistry.register(HARDWOOD, STRIPPED_HARDWOOD);
         StrippableBlockRegistry.register(HARDWOOD_LOG, STRIPPED_HARDWOOD_LOG);
+        StrippableBlockRegistry.register(SIRENWOOD, STRIPPED_SIRENWOOD);
+        StrippableBlockRegistry.register(SIRENWOOD_LOG, STRIPPED_SIRENWOOD_LOG);
 
         FlammableBlockRegistry.getDefaultInstance().add(STRIPPED_IRON_WOOD_LOG, 5, 5);
         FlammableBlockRegistry.getDefaultInstance().add(IRON_WOOD_PLANKS, 5, 20);
@@ -286,5 +317,15 @@ public class BlockInit {
         FlammableBlockRegistry.getDefaultInstance().add(HARDWOOD, 5, 5);
         FlammableBlockRegistry.getDefaultInstance().add(HARDWOOD_LOG, 5, 5);
         FlammableBlockRegistry.getDefaultInstance().add(HARDWOOD_LEAVES, 30, 60);
+
+        FlammableBlockRegistry.getDefaultInstance().add(STRIPPED_SIRENWOOD_LOG, 5, 5);
+        FlammableBlockRegistry.getDefaultInstance().add(SIRENWOOD_PLANKS, 5, 20);
+        FlammableBlockRegistry.getDefaultInstance().add(SIRENWOOD_SLAB, 5, 20);
+        FlammableBlockRegistry.getDefaultInstance().add(SIRENWOOD_FENCE_GATE, 5, 20);
+        FlammableBlockRegistry.getDefaultInstance().add(SIRENWOOD_FENCE, 5, 20);
+        FlammableBlockRegistry.getDefaultInstance().add(SIRENWOOD_STAIRS, 5, 20);
+        FlammableBlockRegistry.getDefaultInstance().add(SIRENWOOD, 5, 5);
+        FlammableBlockRegistry.getDefaultInstance().add(SIRENWOOD_LOG, 5, 5);
+        FlammableBlockRegistry.getDefaultInstance().add(SIRENWOOD_LEAVES, 30, 60);
     }
 }

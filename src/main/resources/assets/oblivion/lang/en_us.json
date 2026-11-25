@@ -233,6 +233,26 @@
   "block.oblivion.stripped_hardwood": "Stripped Hardwood Wood",
   "block.oblivion.stripped_hardwood_log": "Stripped Hardwood Wood Log",
 
+  "block.oblivion.sirenwood_button": "Sirenwood Button",
+  "block.oblivion.sirenwood_door": "Sirenwood Door",
+  "block.oblivion.sirenwood_fence": "Sirenwood Fence",
+  "block.oblivion.sirenwood_fence_gate": "Sirenwood Fence Gate",
+  "block.oblivion.sirenwood_hanging_sign": "Sirenwood Hanging Sign",
+  "block.oblivion.sirenwood_leaves": "Sirenwood Leaves",
+  "block.oblivion.sirenwood_log": "Sirenwood Log",
+  "block.oblivion.sirenwood_planks": "Sirenwood Planks",
+  "block.oblivion.sirenwood_pressure_plate": "Sirenwood Pressure Plate",
+  "block.oblivion.sirenwood_sapling": "Sirenwood Sapling",
+  "block.oblivion.sirenwood_sign": "Sirenwood Sign",
+  "block.oblivion.sirenwood_slab": "Sirenwood Slab",
+  "block.oblivion.sirenwood_stairs": "Sirenwood Stairs",
+  "block.oblivion.sirenwood_trapdoor": "Sirenwood Trapdoor",
+  "block.oblivion.sirenwood_wall_hanging_sign": "Sirenwood Wall Hanging Sign",
+  "block.oblivion.sirenwood_wall_sign": "Sirenwood Wall Sign",
+  "block.oblivion.sirenwood": "Sirenwood",
+  "block.oblivion.stripped_sirenwood": "Stripped Sirenwood",
+  "block.oblivion.stripped_sirenwood_log": "Stripped Sirenwood Log",
+
   "block.oblivion.drill": "Drill",
   "block.oblivion.guidelight": "Guidelight",
 
@@ -262,6 +282,7 @@
   "tag.item.oblivion.correct_for_silver_birch_wood": "Correct for Silver Birch Wood",
   "tag.item.oblivion.correct_for_rune_wood": "Correct for Rune Wood",
   "tag.item.oblivion.correct_for_hardwood": "Correct for Iron Wood",
+  "tag.item.oblivion.correct_for_sirenwood": "Correct for Sirenwood",
   "tag.item.oblivion.goblin_holdable": "Goblin Holdable",
 
   "tag.block.oblivion.guidelight_base": "Guidelight Base",
@@ -283,6 +304,8 @@
   "tag.block.oblivion.hardwood_logs": "Hardwood Logs",
   "tag.block.oblivion.hardwood": "Hardwood",
   "tag.block.oblivion.correct_for_hardwood": "Correct for Hardwood",
+  "tag.block.oblivion.sirenwood_logs": "Sirenwood Logs",
+  "tag.block.oblivion.sirenwood": "Sirenwood",
 
   "text.autoconfig.oblivion.title": "Oblivion",
   "text.autoconfig.oblivion.option.guidelightTeleportTicks": "Guidelight Teleport Ticks",

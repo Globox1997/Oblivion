@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "oblivion:block/sirenwood",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "oblivion:block/sirenwood"
+    },
+    "axis=z": {
+      "model": "oblivion:block/sirenwood",
+      "x": 90
+    }
+  }
+}
