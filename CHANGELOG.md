@@ -1,6 +1,7 @@
 ### Added:
 - Oblivion ores drop xp
 - Sirenwood
+- Handbook
 ### Fixed:
 - Drill and multi ore progress not saving
 - Guidelight tweaks
