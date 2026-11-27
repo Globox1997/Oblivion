@@ -1,0 +1,17 @@
+{
+  "name": "Shlama",
+  "icon": "oblivion:spawn_shlama",
+  "category": "oblivion:mob_category",
+  "pages": [
+    {
+      "type": "text",
+      "text": "The Shlama is a fluffy and calm animal living in the plains and meadows of the Oblivion. Shear it for wool, which grows back after a while. Some shlamas got really big ears."
+    },
+    {
+      "type": "entity",
+      "name": "Showcase",
+      "entity": "oblivion:shlama",
+      "scale": 0.8
+    }
+  ]
+}

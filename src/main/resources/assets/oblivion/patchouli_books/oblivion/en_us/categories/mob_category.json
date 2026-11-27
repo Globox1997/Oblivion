@@ -1,0 +1,6 @@
+{
+  "name": "Mobs",
+  "description": "This is about the various mobs of Oblivion",
+  "icon": "oblivion:spawn_goblin",
+  "sortnum": 3
+}

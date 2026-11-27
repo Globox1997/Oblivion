@@ -1,0 +1,17 @@
+{
+  "name": "Sirenwood",
+  "icon": "oblivion:sirenwood_log",
+  "category": "oblivion:block_category",
+  "pages": [
+    {
+      "type": "spotlight",
+      "item": "oblivion:sirenwood_log",
+      "link_recipe": true,
+      "text": "Sirenwood is a willow like tree which only grows on the bottom of the deep oceans. Its sapling only grows underwater. A fiery netherite axe or better is needed to chop it."
+    },
+    {
+      "type": "crafting",
+      "recipe": "oblivion:sirenwood_planks"
+    }
+  ]
+}

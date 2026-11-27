@@ -15,7 +15,7 @@
   "entity.oblivion.piranha": "Piranha",
   "entity.oblivion.horned_sheep": "Horned Sheep",
   "entity.oblivion.skeletal": "Skeletal",
-  "entity.oblivion.mossy_cow": "Wooly Cow",
+  "entity.oblivion.mossy_cow": "Mossy Cow",
 
   "item.oblivion.spawn_shlama": "Shlama Spawn Egg",
   "item.oblivion.spawn_elysian_elk": "Elysian Elk Spawn Egg",
@@ -47,6 +47,9 @@
   "item.oblivion.elysian_bone_meal": "Elysian Bone Meal",
   "item.oblivion.iron_wood_stick": "Iron Wood Stick",
   "item.oblivion.rune_wood_stick": "Rune Wood Stick",
+
+  "item.oblivion.handbook": "Oblivion Handbook",
+  "item.oblivion.patchouli_book.tooltip": "Patchouli mod is required!",
   "item.oblivion.piranha_bucket": "Bucket of Piranha",
 
   "item.oblivion.solarite_axe": "Solarite Axe",

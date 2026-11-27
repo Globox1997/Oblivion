@@ -1,0 +1,10 @@
+{
+  "name": "item.oblivion.handbook",
+  "landing_text": "This is the Oblivion handbook and contains information about the forgotten endgame, how to get there and which creatures and treasures are waiting for you!",
+  "subtitle": "The forgotten endgame",
+  "show_progress": false,
+  "model": "oblivion:handbook",
+  "dont_generate_book": true,
+  "custom_book_item": "oblivion:handbook",
+  "use_resource_pack": true
+}

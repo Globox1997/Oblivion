@@ -1,0 +1,17 @@
+{
+  "name": "Goblin Ear",
+  "icon": "oblivion:goblin_ear",
+  "category": "oblivion:item_category",
+  "pages": [
+    {
+      "type": "spotlight",
+      "item": "oblivion:goblin_ear",
+      "link_recipe": false,
+      "text": "Goblins drop their ears when defeated. They can be eaten, but might make you feel a little sick. Boars love them though and can be bred with them."
+    },
+    {
+      "type": "empty",
+      "draw_filler": false
+    }
+  ]
+}

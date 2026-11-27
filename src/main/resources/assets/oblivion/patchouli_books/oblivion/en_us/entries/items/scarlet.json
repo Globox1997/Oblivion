@@ -1,0 +1,61 @@
+{
+  "name": "Scarlet",
+  "icon": "oblivion:scarlet_ingot",
+  "category": "oblivion:item_category",
+  "pages": [
+    {
+      "type": "spotlight",
+      "item": "oblivion:scarlet_ingot",
+      "link_recipe": true,
+      "text": "Scarlet is found deep below the plains, meadows and silver forests of the Oblivion. Drill raw scarlet blocks and blast them into raw scarlet."
+    },
+    {
+      "type": "blasting",
+      "recipe": "oblivion:raw_scarlet_from_blasting"
+    },
+    {
+      "type": "crafting",
+      "recipe": "oblivion:scarlet_ingot",
+      "recipe2": "oblivion:scarlet_block"
+    },
+    {
+      "type": "crafting",
+      "recipe": "oblivion:scarlet_upgrade_smithing_template_2",
+      "recipe2": "oblivion:scarlet_upgrade_smithing_template",
+      "text": "Upgrade fiery netherite gear with it, or craft scarlet gear directly with iron wood sticks."
+    },
+    {
+      "type": "smithing",
+      "title": "Smithing",
+      "recipe": "oblivion:scarlet_helmet_smithing",
+      "recipe2": "oblivion:scarlet_chestplate_smithing"
+    },
+    {
+      "type": "smithing",
+      "title": "Smithing",
+      "recipe": "oblivion:scarlet_leggings_smithing",
+      "recipe2": "oblivion:scarlet_boots_smithing"
+    },
+    {
+      "type": "smithing",
+      "title": "Smithing",
+      "recipe": "oblivion:scarlet_sword_smithing",
+      "recipe2": "oblivion:scarlet_pickaxe_smithing"
+    },
+    {
+      "type": "smithing",
+      "title": "Smithing",
+      "recipe": "oblivion:scarlet_axe_smithing",
+      "recipe2": "oblivion:scarlet_shovel_smithing"
+    },
+    {
+      "type": "smithing",
+      "title": "Smithing",
+      "recipe": "oblivion:scarlet_hoe_smithing"
+    },
+    {
+      "type": "empty",
+      "draw_filler": false
+    }
+  ]
+}

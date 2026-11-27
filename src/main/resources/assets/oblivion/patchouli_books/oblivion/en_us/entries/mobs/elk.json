@@ -1,0 +1,17 @@
+{
+  "name": "Elk",
+  "icon": "oblivion:spawn_elk",
+  "category": "oblivion:mob_category",
+  "pages": [
+    {
+      "type": "text",
+      "text": "The Elk is a strong animal of the plains and silver forests. It defends its young, so better keep your distance from baby elks. It drops venison and leather."
+    },
+    {
+      "type": "entity",
+      "name": "Showcase",
+      "entity": "oblivion:elk",
+      "scale": 0.7
+    }
+  ]
+}

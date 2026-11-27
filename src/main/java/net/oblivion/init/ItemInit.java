@@ -20,6 +20,7 @@ import net.minecraft.util.Formatting;
 import net.minecraft.util.Identifier;
 import net.oblivion.OblivionMain;
 import net.oblivion.item.ElysianBoneMeal;
+import net.oblivion.item.Handbook;
 import net.oblivion.item.OblivionArmorMaterials;
 import net.oblivion.item.OblivionToolMaterials;
 
@@ -177,6 +178,8 @@ public class ItemInit {
 
     public static final Item IRON_WOOD_STICK = register("iron_wood_stick", new Item(new Item.Settings().fireproof()));
     public static final Item RUNE_WOOD_STICK = register("rune_wood_stick", new Item(new Item.Settings().fireproof()));
+
+    public static final Item HANDBOOK = register("handbook", new Handbook(new Item.Settings().maxCount(1)));
 
     private static Item register(String id, Item item) {
         if (item instanceof ToolItem) {

@@ -1,0 +1,17 @@
+{
+  "name": "Boar",
+  "icon": "oblivion:spawn_boar",
+  "category": "oblivion:mob_category",
+  "pages": [
+    {
+      "type": "text",
+      "text": "Boars can be found almost everywhere in the Oblivion. They defend their young and charge when provoked. Boars eat grass, but nothing beats a goblin ear for them."
+    },
+    {
+      "type": "entity",
+      "name": "Showcase",
+      "entity": "oblivion:boar",
+      "scale": 0.9
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Wooly Cow",
+  "icon": "oblivion:spawn_wooly_cow",
+  "category": "oblivion:mob_category",
+  "pages": [
+    {
+      "type": "text",
+      "text": "Wooly cows have a thick orange fur, which can be sheared and grows back after a while. They live in the forests of the Oblivion and defend their calves."
+    },
+    {
+      "type": "entity",
+      "name": "Showcase",
+      "entity": "oblivion:wooly_cow",
+      "scale": 1
+    }
+  ]
+}

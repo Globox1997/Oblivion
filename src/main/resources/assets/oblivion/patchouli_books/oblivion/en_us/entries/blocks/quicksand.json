@@ -1,0 +1,18 @@
+{
+  "name": "Quicksand",
+  "icon": "oblivion:quicksand",
+  "category": "oblivion:block_category",
+  "pages": [
+    {
+      "type": "spotlight",
+      "item": "oblivion:quicksand",
+      "link_recipe": false,
+      "text": "Quicksand hides in the forests of the Oblivion. Anything that walks into it slowly sinks and starts to suffocate once its head is covered."
+    },
+    {
+      "type": "text",
+      "title": "Escape",
+      "text": "Jump to fight your way out of it. Leather boots let you walk safely on top of quicksand, just like on powder snow.$(br2)Falling into quicksand will not hurt you, it catches your fall."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Iron Wood",
+  "icon": "oblivion:iron_wood_log",
+  "category": "oblivion:block_category",
+  "pages": [
+    {
+      "type": "spotlight",
+      "item": "oblivion:iron_wood_log",
+      "link_recipe": true,
+      "text": "Iron wood grows in the forests of the Oblivion. As its name says, it is hard as iron and needs a fiery netherite axe or better. Its sticks are needed for scarlet tools."
+    },
+    {
+      "type": "crafting",
+      "recipe": "oblivion:iron_wood_planks",
+      "recipe2": "oblivion:iron_wood_stick"
+    }
+  ]
+}

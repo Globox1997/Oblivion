@@ -32,6 +32,7 @@ import net.minecraft.util.ItemScatterer;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.random.Random;
 import net.minecraft.world.*;
+import net.oblivion.init.BlockInit;
 import net.oblivion.init.SoundInit;
 import org.jetbrains.annotations.Nullable;
 
@@ -120,8 +121,9 @@ public class Treeder extends PassiveEntity {
         if (!this.getWorld().isClient()) {
             if (this.dataTracker.get(SAPLING)) {
                 if (this.saplingTimer <= 0) {
-                    if (this.saplingTimer == 0 && this.getWorld().getBlockState(this.getBlockPos().down()).isOf(Blocks.GRASS_BLOCK)
-                            && this.getWorld().getBlockState(this.getBlockPos()).isAir()) {
+                    BlockState groundState = this.getWorld().getBlockState(this.getBlockPos().down());
+                    boolean isGrass = groundState.isOf(Blocks.GRASS_BLOCK) || groundState.isOf(BlockInit.OBLIVION_GRASS_BLOCK) || groundState.isOf(BlockInit.MEADOW_GRASS_BLOCK);
+                    if (this.saplingTimer == 0 && isGrass && this.getWorld().getBlockState(this.getBlockPos()).isAir()) {
                         if (this.getRandom().nextFloat() < 0.2f) {
                             Iterator<RegistryEntry<Block>> iterator = Registries.BLOCK.iterateEntries(BlockTags.SAPLINGS).iterator();
                             while (iterator.hasNext()) {

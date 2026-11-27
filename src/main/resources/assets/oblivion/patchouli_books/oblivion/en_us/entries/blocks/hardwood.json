@@ -1,0 +1,17 @@
+{
+  "name": "Hardwood",
+  "icon": "oblivion:hardwood_log",
+  "category": "oblivion:block_category",
+  "pages": [
+    {
+      "type": "spotlight",
+      "item": "oblivion:hardwood_log",
+      "link_recipe": true,
+      "text": "Hardwood trees grow in the plains and forests of the Oblivion. A fiery netherite axe or better is needed to chop them."
+    },
+    {
+      "type": "crafting",
+      "recipe": "oblivion:hardwood_planks"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Skeletal",
+  "icon": "oblivion:spawn_skeletal",
+  "category": "oblivion:mob_category",
+  "pages": [
+    {
+      "type": "text",
+      "text": "The Skeletal is a tall archer lurking in the dark caves of the Oblivion and in its dungeons. Its arrows fly much faster than the ones of a normal skeleton."
+    },
+    {
+      "type": "entity",
+      "name": "Showcase",
+      "entity": "oblivion:skeletal",
+      "scale": 0.7
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "name": "Guidelight",
+  "icon": "oblivion:guidelight",
+  "category": "oblivion:dimension_category",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "spotlight",
+      "item": "oblivion:guidelight",
+      "link_recipe": true,
+      "text": "The guidelight is the only way to reach the Oblivion. It is a powerful beacon of light which needs a nether star to be crafted."
+    },
+    {
+      "type": "crafting",
+      "recipe": "oblivion:guidelight"
+    },
+    {
+      "type": "multiblock",
+      "name": "Guidelight",
+      "text": "Place the guidelight on a 7x7 platform of bricks. Stone bricks, deepslate bricks, nether bricks and most other bricks work.",
+      "multiblock": {
+        "pattern": [
+          [
+            "       ",
+            "       ",
+            "       ",
+            "   0   ",
+            "       ",
+            "       ",
+            "       "
+          ],
+          [
+            "BBBBBBB",
+            "BBBBBBB",
+            "BBBBBBB",
+            "BBBBBBB",
+            "BBBBBBB",
+            "BBBBBBB",
+            "BBBBBBB"
+          ]
+        ],
+        "mapping": {
+          "0": "oblivion:guidelight",
+          "B": "minecraft:stone_bricks"
+        }
+      }
+    },
+    {
+      "type": "text",
+      "title": "Activation",
+      "text": "Once the base is complete, the guidelight starts to glow. Stand next to it and after a few seconds of charging, everything close to it gets teleported into the Oblivion.$(br2)The first journey creates a guidelight in the Oblivion. Use it to travel back to the guidelight you came from."
+    },
+    {
+      "type": "text",
+      "title": "Be Careful",
+      "text": "If the guidelight you came from is gone, you will end up at your spawn point instead. A guidelight only works in the overworld and in the Oblivion and needs a short cooldown after each teleport.$(br2)Breaking a guidelight inside of the Oblivion will cause a heavy explosion!"
+    },
+    {
+      "type": "empty",
+      "draw_filler": false
+    }
+  ]
+}

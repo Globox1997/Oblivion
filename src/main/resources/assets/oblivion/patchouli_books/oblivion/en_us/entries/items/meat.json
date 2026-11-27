@@ -1,0 +1,27 @@
+{
+  "name": "Meat",
+  "icon": "oblivion:venison",
+  "category": "oblivion:item_category",
+  "pages": [
+    {
+      "type": "spotlight",
+      "item": "oblivion:shlamb,oblivion:venison,oblivion:boar_meat,oblivion:turkey",
+      "link_recipe": false,
+      "text": "The animals of the Oblivion drop their own kind of meat: shlamb from the shlama, venison from the elk, boar meat and turkey. Cook it in a furnace, smoker or on a campfire."
+    },
+    {
+      "type": "smelting",
+      "recipe": "oblivion:cooked_shlamb",
+      "recipe2": "oblivion:cooked_venison"
+    },
+    {
+      "type": "smelting",
+      "recipe": "oblivion:cooked_boar_meat",
+      "recipe2": "oblivion:cooked_turkey"
+    },
+    {
+      "type": "empty",
+      "draw_filler": false
+    }
+  ]
+}

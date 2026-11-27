@@ -1,0 +1,17 @@
+{
+  "name": "Elysian Shaman",
+  "icon": "oblivion:spawn_elysian_shaman",
+  "category": "oblivion:mob_category",
+  "pages": [
+    {
+      "type": "text",
+      "text": "The Elysian Shaman roams the plains in the dark together with Elysian wolves and elks. It spins around while attacking and hurls everything away. Attacking one of them will alert the others."
+    },
+    {
+      "type": "entity",
+      "name": "Showcase",
+      "entity": "oblivion:elysian_shaman",
+      "scale": 0.7
+    }
+  ]
+}

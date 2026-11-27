@@ -1,0 +1,17 @@
+{
+  "name": "Treeder",
+  "icon": "oblivion:spawn_treeder",
+  "category": "oblivion:mob_category",
+  "pages": [
+    {
+      "type": "text",
+      "text": "The Treeder is a small walking tree living in the forests. It loves saplings and follows anyone holding one. After a long time a sapling grows on its back, which it plants on grass from time to time. Treeders heal themselves completely from time to time."
+    },
+    {
+      "type": "entity",
+      "name": "Showcase",
+      "entity": "oblivion:treeder",
+      "scale": 1.2
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Rune Wood",
+  "icon": "oblivion:rune_wood_log",
+  "category": "oblivion:block_category",
+  "pages": [
+    {
+      "type": "spotlight",
+      "item": "oblivion:rune_wood_log",
+      "link_recipe": true,
+      "text": "Rune wood grows in the forests of the Oblivion. Only a scarlet axe or better is able to chop it. Its sticks are needed for solarite tools."
+    },
+    {
+      "type": "crafting",
+      "recipe": "oblivion:rune_wood_planks",
+      "recipe2": "oblivion:rune_wood_stick"
+    }
+  ]
+}

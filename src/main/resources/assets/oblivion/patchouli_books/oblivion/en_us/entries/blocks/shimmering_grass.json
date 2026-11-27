@@ -1,0 +1,20 @@
+{
+  "name": "Shimmering Grass",
+  "icon": "oblivion:shimmering_grass",
+  "category": "oblivion:block_category",
+  "pages": [
+    {
+      "type": "spotlight",
+      "item": "oblivion:shimmering_grass",
+      "link_recipe": false,
+      "text": "Shimmering grass starts glowing when something touches it and fades again after a while. It sprouts around grass blocks treated with $(l:items/elysian_bone)elysian bone meal$()."
+    },
+    {
+      "type": "spotlight",
+      "title": "Shimmering Tall Grass",
+      "item": "oblivion:shimmering_tall_grass",
+      "link_recipe": false,
+      "text": "The tall variant grows in the plains. Creatures hiding inside of it become invisible as long as they stay within."
+    }
+  ]
+}

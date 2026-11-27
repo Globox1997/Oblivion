@@ -1,0 +1,18 @@
+{
+  "name": "Oblivion Stone",
+  "icon": "oblivion:oblivion_stone",
+  "category": "oblivion:block_category",
+  "pages": [
+    {
+      "type": "spotlight",
+      "item": "oblivion:oblivion_stone",
+      "link_recipe": false,
+      "text": "Oblivion stone makes up the underground of the Oblivion. It only drops something when mined with a fiery netherite pickaxe or better."
+    },
+    {
+      "type": "text",
+      "title": "Ores",
+      "text": "The Oblivion has its own version of the ores you know, from coal up to diamonds and emeralds. Just like the stone around them, they require a fiery netherite pickaxe or better.$(br2)The dirt and grass of the Oblivion need a fiery netherite shovel as well."
+    }
+  ]
+}

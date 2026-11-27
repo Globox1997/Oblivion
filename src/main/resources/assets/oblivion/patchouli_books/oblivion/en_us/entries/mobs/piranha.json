@@ -1,0 +1,17 @@
+{
+  "name": "Piranha",
+  "icon": "oblivion:spawn_piranha",
+  "category": "oblivion:mob_category",
+  "pages": [
+    {
+      "type": "text",
+      "text": "Piranhas swim in schools through the oceans of the Oblivion. They attack players and animals that are in the water. Catch one with a bucket if you dare."
+    },
+    {
+      "type": "entity",
+      "name": "Showcase",
+      "entity": "oblivion:piranha",
+      "scale": 1.2
+    }
+  ]
+}

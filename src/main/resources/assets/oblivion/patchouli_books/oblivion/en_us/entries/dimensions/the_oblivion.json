@@ -1,0 +1,27 @@
+{
+  "name": "The Oblivion",
+  "icon": "oblivion:oblivion_grass_block",
+  "category": "oblivion:dimension_category",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "text",
+      "title": "The Oblivion",
+      "text": "The Oblivion is a forgotten world beyond the overworld. Its ground is tougher than anything you know: Oblivion stone, dirt and grass require at least a $(l:items/fiery_netherite)fiery netherite$() tool to drop something. Normal tools can still dig through it, but you will get nothing."
+    },
+    {
+      "type": "text",
+      "title": "Biomes",
+      "text": "$(li)Plains: open land with hardwood trees, home of the Elysian creatures$(li)Meadow: calm grassland full of animals$(li)Forest and Silver Forest: dense woods of iron wood, rune wood and silver birch with goblins and shrooms$(li)Ocean: deep water with sirenwood trees and piranhas"
+    },
+    {
+      "type": "text",
+      "title": "Ores",
+      "text": "Fiery ancient debris hides deep in the forests, scarlet in the plains, meadows and silver forests and solarite below the oceans.$(br2)These ores grow in big clusters and are almost impossible to mine by hand. You will need a $(l:dimensions/drilling)drill$() to get them."
+    },
+    {
+      "type": "empty",
+      "draw_filler": false
+    }
+  ]
+}

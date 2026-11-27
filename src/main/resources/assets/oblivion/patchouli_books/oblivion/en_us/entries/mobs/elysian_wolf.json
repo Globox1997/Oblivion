@@ -1,0 +1,17 @@
+{
+  "name": "Elysian Wolf",
+  "icon": "oblivion:spawn_elysian_wolf",
+  "category": "oblivion:mob_category",
+  "pages": [
+    {
+      "type": "text",
+      "text": "Elysian wolves hunt in packs through the plains in the dark. They attack anything that comes too close, even villagers and iron golems."
+    },
+    {
+      "type": "entity",
+      "name": "Showcase",
+      "entity": "oblivion:elysian_wolf",
+      "scale": 0.8
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "name": "Solarite",
+  "icon": "oblivion:solarite_ingot",
+  "category": "oblivion:item_category",
+  "pages": [
+    {
+      "type": "spotlight",
+      "item": "oblivion:solarite_ingot",
+      "link_recipe": true,
+      "text": "Solarite is the strongest material of the Oblivion and is found below its oceans. Drill raw solarite blocks and blast them into raw solarite."
+    },
+    {
+      "type": "blasting",
+      "recipe": "oblivion:raw_solarite_from_blasting"
+    },
+    {
+      "type": "crafting",
+      "recipe": "oblivion:solarite_ingot",
+      "recipe2": "oblivion:solarite_block"
+    },
+    {
+      "type": "crafting",
+      "recipe": "oblivion:solarite_upgrade_smithing_template_2",
+      "recipe2": "oblivion:solarite_upgrade_smithing_template",
+      "text": "Upgrade scarlet gear with it, or craft solarite gear directly with rune wood sticks."
+    },
+    {
+      "type": "smithing",
+      "title": "Smithing",
+      "recipe": "oblivion:solarite_helmet_smithing",
+      "recipe2": "oblivion:solarite_chestplate_smithing"
+    },
+    {
+      "type": "smithing",
+      "title": "Smithing",
+      "recipe": "oblivion:solarite_leggings_smithing",
+      "recipe2": "oblivion:solarite_boots_smithing"
+    },
+    {
+      "type": "smithing",
+      "title": "Smithing",
+      "recipe": "oblivion:solarite_sword_smithing",
+      "recipe2": "oblivion:solarite_pickaxe_smithing"
+    },
+    {
+      "type": "smithing",
+      "title": "Smithing",
+      "recipe": "oblivion:solarite_axe_smithing",
+      "recipe2": "oblivion:solarite_shovel_smithing"
+    },
+    {
+      "type": "smithing",
+      "title": "Smithing",
+      "recipe": "oblivion:solarite_hoe_smithing"
+    },
+    {
+      "type": "empty",
+      "draw_filler": false
+    }
+  ]
+}

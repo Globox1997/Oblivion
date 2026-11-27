@@ -1,4 +1,4 @@
-// 1.21.1	2026-11-22T14:03:41.6180991	Oblivion/Model Definitions
+// 1.21.1	2026-11-27T17:41:31.2541915	Oblivion/Model Definitions
 1a959dcb565176fe0ab415d1ca0e57808d5c86b2 assets\oblivion\models\item\boar_meat.json
 774b17fd30ffd0b4d45df61e1fc64ab98917de75 assets\oblivion\models\item\solarite_hoe.json
 e19e39c65ef99f39818ecc58d7c43ce9a573bd8f assets\oblivion\models\item\elysian_bone.json
@@ -20,8 +20,8 @@ e2dba1c9faca0f4c40b0085f065895b0a14bbc70 assets\oblivion\models\block\shimmering
 daa09b59b882955d656220fad728e37cbfe2502e assets\oblivion\models\item\scarlet_chestplate.json
 c1eb8cf98ee5e3ff0e2b83c794fc397479c49e7b assets\oblivion\models\item\solarite_sword.json
 96bbd07cd5a5ec309b288c4644a446405e155d1f assets\oblivion\models\item\scarlet_leggings.json
-d8feda7df9497efd32742836b393ae52162b849d assets\oblivion\models\item\turkey.json
 4a82f9d8dc034a5590661998d32f7580b820bd1c assets\oblivion\models\item\fiery_netherite_chestplate.json
+d8feda7df9497efd32742836b393ae52162b849d assets\oblivion\models\item\turkey.json
 e966c99e36a0bd847b57b8a64c1aec25b7fe7e64 assets\oblivion\models\item\scarlet_block.json
 a8c074165bc9d12cdf474f9b496a741e66381a44 assets\oblivion\models\item\fiery_netherite_upgrade_smithing_template.json
 4baf1006aca91ca8eb3bb66ea25a9a4d4713b050 assets\oblivion\models\item\iron_wood_stick.json
@@ -35,8 +35,8 @@ dcf97642a34cb3674ed75b02999895213b06f7bf assets\oblivion\models\item\solarite_up
 b7afc466df712966d3e7c680e3f9964d303d9802 assets\oblivion\models\block\fiery_ancient_debris.json
 c8f6254d75cc8a2ef7e03eedd1afeee4f8ff725c assets\oblivion\models\item\fiery_netherite_scrap.json
 753ddf63fb0d1945524ea20edfc7f0958b31de43 assets\oblivion\blockstates\solarite_block.json
-63ec6c618a3a23eab4cab9c52d7d3250de9b516e assets\oblivion\models\item\spawn_elysian_wolf.json
 63ec6c618a3a23eab4cab9c52d7d3250de9b516e assets\oblivion\models\item\spawn_wooly_cow.json
+63ec6c618a3a23eab4cab9c52d7d3250de9b516e assets\oblivion\models\item\spawn_elysian_wolf.json
 6376a8b7fad3599cc8c24a58523b252cae506b21 assets\oblivion\models\item\scarlet_shovel.json
 62967d536d79440e2641d893c054a65fc3bac9f1 assets\oblivion\models\block\solarite_block.json
 d5a8717bf6a445da0b060ffb89715e1bff4e588f assets\oblivion\models\item\scarlet_pickaxe.json
@@ -68,16 +68,16 @@ e8aa362f5c765667abac19a8c89250c99a3594cc assets\oblivion\models\item\solarite_le
 905fedecf3c5a4dd589d708508778d54adec0eb2 assets\oblivion\models\item\fiery_netherite_shovel.json
 1c703d162b9bc8e3cda235bbe331bfe45c45095f assets\oblivion\models\item\raw_scarlet.json
 3b7595ae028fea4c4c4a55eef2a5677b481368bd assets\oblivion\blockstates\fiery_ancient_debris.json
-63ec6c618a3a23eab4cab9c52d7d3250de9b516e assets\oblivion\models\item\spawn_shroom.json
 5ad65d6febdbedb5825789ada48a0cd3eadfa083 assets\oblivion\models\item\shimmering_tall_grass.json
+63ec6c618a3a23eab4cab9c52d7d3250de9b516e assets\oblivion\models\item\spawn_shroom.json
 fd803f694a3df1e67e7de6456d791d0057e7594e assets\oblivion\models\item\scarlet_hoe.json
 5ebbe4d92ffa14808cf689fb877a33069dccfe24 assets\oblivion\models\item\solarite_pickaxe.json
 104888ca1ba893a66a77976ed8280877f30576d7 assets\oblivion\models\item\solarite_helmet.json
 63ec6c618a3a23eab4cab9c52d7d3250de9b516e assets\oblivion\models\item\spawn_elk.json
 433140cabb3275a7d2eb0f8199bb427a70a5a23d assets\oblivion\models\item\fiery_netherite_pickaxe.json
 58e571e0eb08a5a4eadd42b1a2bdd873b013d86f assets\oblivion\models\item\fiery_netherite_hoe.json
-1304083a96474a11165f99bb7edad9833fdc5248 assets\oblivion\models\item\solarite_block.json
 dc238355f0372cd9f64f6e5b8a388de3153a7831 assets\oblivion\models\item\fiery_netherite_leggings.json
+1304083a96474a11165f99bb7edad9833fdc5248 assets\oblivion\models\item\solarite_block.json
 4e35b47e6b1e95244be5a12dc527e61dfc97ca55 assets\oblivion\models\item\fiery_netherite_sword.json
 838c7d8123d2e27a10f30cdb77b116bb8d60c087 assets\oblivion\models\item\cooked_venison.json
 a12cb641220cc03414ee11125642150a23ed8033 assets\oblivion\models\item\elysian_bone_meal.json
@@ -88,6 +88,7 @@ f3cb6c7a97cd9048dc60c419b11ce5e0d9ca8ed2 assets\oblivion\models\item\raw_fiery_n
 63ec6c618a3a23eab4cab9c52d7d3250de9b516e assets\oblivion\models\item\spawn_elysian_elk.json
 1cebf4ac33526f957c23bb8f044cac8b4d8bc292 assets\oblivion\models\item\solarite_boots.json
 b9e77a6e8d7b8ac9ce1a9a3e2579e1f0c00f9f2e assets\oblivion\models\item\cooked_boar_meat.json
+e74c28dc440e294d81dfb155bbd4e7fc47b447ea assets\oblivion\models\item\handbook.json
 63ec6c618a3a23eab4cab9c52d7d3250de9b516e assets\oblivion\models\item\spawn_shlama.json
 6ad11322379c3a393119ab0ccbcc7453b5a6ecd7 assets\oblivion\blockstates\shimmering_tall_grass.json
 7f178e5a7e08ecbd3f8844cd8976317b2ed5424d assets\oblivion\models\item\shimmering_grass.json
