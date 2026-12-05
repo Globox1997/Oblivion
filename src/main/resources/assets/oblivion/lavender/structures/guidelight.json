@@ -1,0 +1,26 @@
+{
+  "keys": {
+    "G": "oblivion:guidelight",
+    "B": "minecraft:stone_bricks"
+  },
+  "layers": [
+    [
+      "BBBBBBB",
+      "BBBBBBB",
+      "BBBBBBB",
+      "BBBBBBB",
+      "BBBBBBB",
+      "BBBBBBB",
+      "BBBBBBB"
+    ],
+    [
+      "       ",
+      "       ",
+      "       ",
+      "   G   ",
+      "       ",
+      "       ",
+      "       "
+    ]
+  ]
+}

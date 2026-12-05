@@ -12,6 +12,7 @@ import net.minecraft.util.Hand;
 import net.minecraft.util.TypedActionResult;
 import net.minecraft.world.World;
 import net.oblivion.OblivionMain;
+import net.oblivion.compat.LavenderCompat;
 import vazkii.patchouli.api.PatchouliAPI;
 
 import java.util.List;
@@ -19,6 +20,7 @@ import java.util.List;
 public class Handbook extends Item {
 
     private final boolean isPatchouliLoaded = FabricLoader.getInstance().isModLoaded("patchouli");
+    private final boolean isLavenderLoaded = FabricLoader.getInstance().isModLoaded("lavender");
 
     public Handbook(Settings settings) {
         super(settings);
@@ -26,6 +28,12 @@ public class Handbook extends Item {
 
     @Override
     public TypedActionResult<ItemStack> use(World world, PlayerEntity user, Hand hand) {
+        if (isLavenderLoaded) {
+            if (world.isClient() && !LavenderCompat.openBook()) {
+                return TypedActionResult.fail(user.getStackInHand(hand));
+            }
+            return TypedActionResult.success(user.getStackInHand(hand));
+        }
         if (isPatchouliLoaded) {
             if (!world.isClient()) {
                 PatchouliAPI.get().openBookGUI((ServerPlayerEntity) user, OblivionMain.identifierOf("oblivion"));
@@ -38,7 +46,7 @@ public class Handbook extends Item {
     @Override
     public void appendTooltip(ItemStack stack, TooltipContext context, List<Text> tooltip, TooltipType type) {
         super.appendTooltip(stack, context, tooltip, type);
-        if (!isPatchouliLoaded) {
+        if (!isPatchouliLoaded && !isLavenderLoaded) {
             tooltip.add(Text.translatable("item.oblivion.patchouli_book.tooltip"));
         }
         tooltip.add(Text.translatable("book.byAuthor", "Globox_Z").formatted(Formatting.GRAY));
